@@ -10,7 +10,7 @@ export default function CollectionHero({ slug }: { slug: string }) {
   return (
     <section className="relative w-full overflow-hidden" style={{ height: "56dvh" }}>
       <img
-        src={`/assets/hero/${slug}.jpg`}
+        src={`/images/assets/hero/${slug}.jpg`}
         alt={name}
         className="absolute inset-0 h-full w-full object-cover"
       />

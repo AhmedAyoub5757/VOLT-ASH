@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Search, User, ShoppingBag } from "lucide-react";
+import { useCartStore } from "@/lib/store/cartStore";
 import gsap from "gsap";
 
 export default function Navbar() {
@@ -12,6 +13,7 @@ export default function Navbar() {
 
   const lastScrollY = useRef(0);
   const hideTimer = useRef<NodeJS.Timeout | null>(null);
+  const count = useCartStore((s) => s.totalCount());
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -111,9 +113,14 @@ export default function Navbar() {
         <button aria-label="Account">
           <User size={18} strokeWidth={1.5} />
         </button>
-        <button aria-label="Cart">
+        <Link href="/cart" className="navbar__cart relative" aria-label="Cart">
           <ShoppingBag size={18} strokeWidth={1.5} />
-        </button>
+          {count > 0 && (
+            <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-xs text-white">
+              {count}
+            </span>
+          )}
+        </Link>
       </div>
     </header>
   );

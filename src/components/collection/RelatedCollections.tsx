@@ -18,7 +18,7 @@ export default function RelatedCollections({ currentSlug }: { currentSlug: strin
               className="group relative overflow-hidden rounded-[16px]"
               style={{ aspectRatio: "3 / 4" }}
             >
-              <img src={`/assets/hero/${cat.slug}.jpg`} alt={cat.name} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <img src={`/images/assets/hero/${cat.slug}.jpg`} alt={cat.name} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
               <div className="absolute inset-0" style={{ background: "linear-gradient(0deg, rgba(20,24,18,0.7) 0%, transparent 60%)" }} />
               <span
                 className="absolute bottom-3 left-3 text-[13px] font-medium uppercase tracking-[0.1em]"
