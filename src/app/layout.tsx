@@ -5,6 +5,8 @@ import SmoothScrollProvider from "@/components/layout/SmoothScrollProvider";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import "@/lib/animations/gsapUtils";
+import Preloader from "@/components/layout/Preloader";
+
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -34,6 +36,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${spaceGrotesk.variable} ${cormorant.variable}`}>
       <body>
+        <Preloader />
         <SmoothScrollProvider>
           <Navbar />
           {children}
