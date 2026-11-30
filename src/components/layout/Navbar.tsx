@@ -2,99 +2,142 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ShoppingBag, Lock, ChevronDown } from "lucide-react";
 import { useCartStore } from "@/lib/store/cartStore";
 import { CATEGORIES } from "@/lib/data/categories";
 
-const QUICK_LINKS = [
-  { label: "Shop All", href: "/collections/all" },
-  { label: "New Arrivals", href: "/collections/all" },
-  { label: "Lookbook", href: "/#lookbook" },
-  { label: "Seasonal Drop", href: "/#seasonal-drop" },
+const BENTO = [
+  {
+    slug: "streetwear",
+    image: "/assets/products/streetwear-product.jpg",
+    layout: "tall" as const,
+  },
+  {
+    slug: "casual-wear",
+    image: "/assets/products/casual-wear-product.jpg",
+    layout: "wide" as const,
+  },
+  {
+    slug: "smart-casual",
+    image: "/assets/products/smart-casual-product.jpg",
+    layout: "wide" as const,
+  },
 ];
 
-const MODEL_IMAGE_MAP: Record<string, string> = {
-  "activewear": "/assets/lookbook/models/model-activewear.jpg",
-  "boho-chic": "/assets/lookbook/models/model-boho-chic.jpg",
-  "casual-wear": "/assets/lookbook/models/model-casual-wear.jpg",
-  "modest-wear": "/assets/lookbook/models/model-modest-wear.jpg",
-  "smart-casual": "/assets/lookbook/models/model-smart-casual.jpg",
-  "streetwear": "/assets/lookbook/models/model-streetwear.jpg",
-};
+const IDLE_HIDE_MS = 1400;
+const TOP_PX = 12;
+const SCROLL_DELTA = 8;
 
-const HIDE_AFTER_SCROLL_MS = 2500;
+function categoryBySlug(slug: string) {
+  return CATEGORIES.find((category) => category.slug === slug);
+}
 
 export default function Navbar() {
   const count = useCartStore((s) => s.totalCount());
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [visible, setVisible] = useState(true);
-  const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
-  const [fallbackStep, setFallbackStep] = useState(0);
+  const [onLight, setOnLight] = useState(false);
 
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const scrollHideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const idleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastY = useRef(0);
+  const hovering = useRef(false);
+  const openRef = useRef(open);
+  openRef.current = open;
 
-  const rawSlug = hoveredSlug ?? CATEGORIES[0]?.slug ?? "streetwear";
-  const normalizedSlug = rawSlug.toLowerCase().trim().replace(/\s+/g, "-");
+  const clearIdle = () => {
+    if (idleTimer.current) clearTimeout(idleTimer.current);
+  };
 
-  // Reset fallback chain whenever hovered category changes
-  useEffect(() => {
-    setFallbackStep(0);
-  }, [normalizedSlug]);
+  const armIdleHide = useCallback(() => {
+    clearIdle();
+    idleTimer.current = setTimeout(() => {
+      if (hovering.current || openRef.current) return;
+      if (window.scrollY <= TOP_PX) return;
+      setVisible(false);
+    }, IDLE_HIDE_MS);
+  }, []);
 
-  const candidateSources = [
-    MODEL_IMAGE_MAP[normalizedSlug] ?? `/assets/lookbook/models/model-${normalizedSlug}.jpg`,
-    `/assets/lookbook/models/model-${normalizedSlug}.jpeg`,
-    `/assets/lookbook/models/model-${normalizedSlug}.png`,
-    `/assets/lookbook/models/model-${normalizedSlug}.webp`,
-    `/assets/hero/${normalizedSlug}.jpg`,
-  ];
-
-  const activeImageSrc = candidateSources[Math.min(fallbackStep, candidateSources.length - 1)];
-
-  const scheduleScrollHide = useCallback(() => {
-    if (scrollHideTimer.current) clearTimeout(scrollHideTimer.current);
-    scrollHideTimer.current = setTimeout(() => {
-      if (window.scrollY > 80 && !open) {
-        setVisible(false);
-      }
-    }, HIDE_AFTER_SCROLL_MS);
-  }, [open]);
+  const surfaceIsLight = useCallback((y: number) => {
+    const hero =
+      (pathname === "/" && y < window.innerHeight * 0.82) ||
+      (pathname.startsWith("/collections") && y < window.innerHeight * 0.42);
+    return !hero;
+  }, [pathname]);
 
   useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    lastY.current = window.scrollY;
+    setOnLight(surfaceIsLight(window.scrollY));
+    if (window.scrollY > TOP_PX) armIdleHide();
+
     const handleScroll = () => {
-      if (window.scrollY <= 80) {
+      const y = window.scrollY;
+      const delta = y - lastY.current;
+      setOnLight(surfaceIsLight(y));
+
+      if (Math.abs(delta) < SCROLL_DELTA) return;
+      lastY.current = y;
+
+      if (openRef.current || hovering.current) {
         setVisible(true);
-        if (scrollHideTimer.current) clearTimeout(scrollHideTimer.current);
-      } else {
-        setVisible(true);
-        scheduleScrollHide();
+        clearIdle();
+        return;
       }
+
+      if (y <= TOP_PX) {
+        setVisible(true);
+        clearIdle();
+        return;
+      }
+
+      if (delta > 0) {
+        setVisible(false);
+        setOpen(false);
+        clearIdle();
+        return;
+      }
+
+      setVisible(true);
+      armIdleHide();
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll);
-      if (scrollHideTimer.current) clearTimeout(scrollHideTimer.current);
+      clearIdle();
     };
-  }, [scheduleScrollHide]);
+  }, [armIdleHide, surfaceIsLight]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   const handleEnter = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
-    if (scrollHideTimer.current) clearTimeout(scrollHideTimer.current);
+    clearIdle();
+    hovering.current = true;
     setVisible(true);
     setOpen(true);
   };
 
   const handleLeave = () => {
+    hovering.current = false;
     closeTimer.current = setTimeout(() => {
       setOpen(false);
-      setHoveredSlug(null);
-      if (window.scrollY > 80) {
-        scheduleScrollHide();
-      }
-    }, 150);
+      if (window.scrollY > TOP_PX) armIdleHide();
+    }, 160);
   };
 
   return (
@@ -104,7 +147,14 @@ export default function Navbar() {
         if (scrollHideTimer.current) clearTimeout(scrollHideTimer.current);
       }}
       onMouseLeave={handleLeave}
-      className={`navbar ${visible || open ? "navbar--visible" : "navbar--hidden"}`}
+      className={[
+        "navbar",
+        visible || open ? "navbar--visible" : "navbar--hidden",
+        open ? "navbar--open" : "",
+        onLight && !open ? "navbar--light" : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
     >
       <nav className="navbar__links navbar__links--left">
         <button
@@ -170,150 +220,80 @@ export default function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
+            key="shop-bento"
+            className="navbar__panel"
             onMouseEnter={handleEnter}
-            initial={{ opacity: 0, y: -12 }}
+            role="region"
+            aria-label="Shop"
+            initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.35, ease: [0.65, 0, 0.35, 1] }}
-            className="fixed left-0 right-0 z-40 w-full overflow-hidden border-t border-b border-white/10 shadow-[0_30px_80px_rgba(0,0,0,0.85)]"
-            style={{
-              top: "74px",
-              background:
-                "radial-gradient(circle at 12% 18%, rgba(28, 72, 47, 0.42) 0%, transparent 48%), radial-gradient(circle at 88% 85%, rgba(168, 36, 36, 0.28) 0%, transparent 50%), linear-gradient(160deg, #090e0b 0%, #0f1913 52%, #070b09 100%)",
-              color: "#fffaf0",
-            }}
+            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
           >
-            {/* Rich atmospheric glow orbs */}
-            <div
-              className="pointer-events-none absolute -top-28 -left-20 h-[420px] w-[420px] rounded-full blur-[120px] opacity-35"
-              style={{ background: "var(--color-green, #1e4d34)" }}
-            />
-            <div
-              className="pointer-events-none absolute -bottom-28 -right-20 h-[420px] w-[420px] rounded-full blur-[130px] opacity-30"
-              style={{ background: "var(--color-red, #b91c1c)" }}
-            />
-
-            <div className="relative z-10 mx-auto grid max-w-[1400px] grid-cols-12 gap-10 px-[6dvh] py-[5dvh]">
-              <motion.div
-                className="col-span-4 flex flex-col gap-3"
-                initial="hidden"
-                animate="visible"
-                variants={{ visible: { transition: { staggerChildren: 0.04 } } }}
-              >
-                <span
-                  className="mb-2 text-[10px] font-medium uppercase tracking-[0.3em]"
-                  style={{
-                    fontFamily: "var(--font-ui)",
-                    color: "rgba(255,250,240,0.45)",
-                  }}
-                >
-                  Shop By Style
-                </span>
-                {CATEGORIES.map((cat) => (
+            <motion.div
+              className="navbar__bento"
+              initial="hidden"
+              animate="visible"
+              exit="hidden"
+              variants={{
+                hidden: {},
+                visible: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } },
+              }}
+            >
+              {BENTO.filter((item) => item.layout === "tall").map((item) => {
+                const category = categoryBySlug(item.slug);
+                return (
                   <motion.div
-                    key={cat.slug}
+                    key={item.slug}
                     variants={{
-                      hidden: { opacity: 0, x: -12 },
-                      visible: { opacity: 1, x: 0 },
+                      hidden: { opacity: 0, y: 14 },
+                      visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } },
                     }}
                   >
                     <Link
-                      href={`/collections/${cat.slug}`}
-                      onMouseEnter={() => setHoveredSlug(cat.slug)}
-                      className="block text-[1.4rem] transition-opacity"
-                      style={{
-                        fontFamily: "var(--font-display)",
-                        fontStyle: "italic",
-                        color: "#fffaf0",
-                        opacity: hoveredSlug && hoveredSlug !== cat.slug ? 0.4 : 1,
-                      }}
+                      href={`/collections/${item.slug}`}
+                      className="navbar__card navbar__card--tall"
+                      onClick={() => setOpen(false)}
                     >
-                      {cat.name}
+                      <img src={item.image} alt="" />
+                      <span className="navbar__card-shade" />
+                      <span className="navbar__card-copy">
+                        <span className="navbar__card-kicker">{category?.tagline}</span>
+                        <span className="navbar__card-title">{category?.name}</span>
+                      </span>
                     </Link>
                   </motion.div>
-                ))}
-              </motion.div>
+                );
+              })}
 
-              <motion.div
-                className="col-span-3 flex flex-col gap-3"
-                initial="hidden"
-                animate="visible"
-                variants={{
-                  visible: {
-                    transition: { staggerChildren: 0.04, delayChildren: 0.1 },
-                  },
-                }}
-              >
-                <span
-                  className="mb-2 text-[10px] font-medium uppercase tracking-[0.3em]"
-                  style={{
-                    fontFamily: "var(--font-ui)",
-                    color: "rgba(255,250,240,0.45)",
-                  }}
-                >
-                  Discover
-                </span>
-                {QUICK_LINKS.map((link) => (
-                  <motion.div
-                    key={link.label}
-                    variants={{
-                      hidden: { opacity: 0, x: -12 },
-                      visible: { opacity: 1, x: 0 },
-                    }}
-                  >
-                    <Link
-                      href={link.href}
-                      className="block text-[13px] uppercase tracking-[0.1em] transition-colors hover:text-white"
-                      style={{
-                        fontFamily: "var(--font-ui)",
-                        color: "rgba(255,250,240,0.75)",
+              <div className="navbar__bento-stack">
+                {BENTO.filter((item) => item.layout === "wide").map((item) => {
+                  const category = categoryBySlug(item.slug);
+                  return (
+                    <motion.div
+                      key={item.slug}
+                      variants={{
+                        hidden: { opacity: 0, y: 14 },
+                        visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } },
                       }}
                     >
-                      {link.label}
-                    </Link>
-                  </motion.div>
-                ))}
-              </motion.div>
-
-              <div
-                className="col-span-5 relative overflow-hidden border border-white/10"
-                style={{
-                  borderRadius: "16px",
-                  aspectRatio: "16 / 10",
-                  backgroundColor: "#121c16",
-                }}
-              >
-                <img
-                  key={`${normalizedSlug}-${fallbackStep}`}
-                  src={activeImageSrc}
-                  alt={CATEGORIES.find((c) => c.slug === rawSlug)?.name ?? ""}
-                  onError={() => {
-                    if (fallbackStep < candidateSources.length - 1) {
-                      setFallbackStep((s) => s + 1);
-                    }
-                  }}
-                  className="absolute inset-0 h-full w-full object-cover transition-opacity duration-300"
-                  style={{ objectPosition: "center top" }}
-                />
-                <div
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background:
-                      "linear-gradient(0deg, rgba(9,14,11,0.88) 0%, rgba(9,14,11,0.2) 50%, transparent 100%)",
-                  }}
-                />
-                <span
-                  className="absolute bottom-4 left-4 text-[1.1rem]"
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    fontStyle: "italic",
-                    color: "#fffaf0",
-                  }}
-                >
-                  {CATEGORIES.find((c) => c.slug === rawSlug)?.name}
-                </span>
+                      <Link
+                        href={`/collections/${item.slug}`}
+                        className="navbar__card navbar__card--wide"
+                        onClick={() => setOpen(false)}
+                      >
+                        <img src={item.image} alt="" />
+                        <span className="navbar__card-shade" />
+                        <span className="navbar__card-copy">
+                          <span className="navbar__card-kicker">{category?.tagline}</span>
+                          <span className="navbar__card-title">{category?.name}</span>
+                        </span>
+                      </Link>
+                    </motion.div>
+                  );
+                })}
               </div>
-            </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
