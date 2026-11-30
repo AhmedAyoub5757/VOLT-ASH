@@ -10,8 +10,10 @@ const NAV_LINKS = [
   { label: "Sale", href: "/collections/sale" },
   { label: "About Us", href: "/about" },
   { label: "Careers", href: "/careers" },
-  { label: "Help & Returns", href: "/help" },
+  { label: "Shipping & Returns", href: "/shipping" },
   { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms & Conditions", href: "/terms" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const SOCIAL_LINKS = [

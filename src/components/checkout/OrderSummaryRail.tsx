@@ -3,15 +3,9 @@
 import Link from "next/link";
 import type { CartItem } from "@/lib/store/cartStore";
 
-export default function OrderSummaryRail({
-  items,
-  subtotal,
-  total,
-}: {
-  items: CartItem[];
-  subtotal: number;
-  total: number;
-}) {
+import FAQSection from "@/components/home/FAQs";
+
+export default function OrderSummaryRail({ items, subtotal, total }: { items: CartItem[]; subtotal: number; total: number }) {
   const shipping = Math.max(0, total - subtotal);
   const unitCount = items.reduce((sum, item) => sum + item.qty, 0);
 
@@ -63,7 +57,7 @@ export default function OrderSummaryRail({
             >
               {item.image ? (
                 <img
-                  src={item.image}
+                  src={`/assets/products/${item.image}`}
                   alt={item.name}
                   className="h-full w-full object-cover"
                 />

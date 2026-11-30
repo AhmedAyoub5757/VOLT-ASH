@@ -24,7 +24,7 @@ export default function CollectionPage() {
   });
 
   const categoryProducts = useMemo(
-    () => PRODUCTS.filter((p) => p.categorySlug === slug),
+    () => (slug === "all" ? PRODUCTS : PRODUCTS.filter((p) => p.categorySlug === slug)),
     [slug]
   );
 

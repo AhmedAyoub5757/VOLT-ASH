@@ -8,7 +8,9 @@ import FloatingInput from "@/components/checkout/FloatingInput";
 import CardPreview from "@/components/checkout/CardPreview";
 import Stepper from "@/components/checkout/Stepper";
 import ConfirmationScreen from "@/components/checkout/ConfirmationScreen";
-import CheckoutHeader from "@/components/checkout/CheckoutHeader";
+// import HeroCarousel and FAQSection at the top
+import HeroCarousel from "@/components/collection/HeroCarousel";
+import FAQSection from "@/components/home/FAQs";
 import OrderSummaryRail from "@/components/checkout/OrderSummaryRail";
 import TrustStrip from "@/components/checkout/TrustStrip";
 import EmptyCartState from "@/components/checkout/EmptyCartState";
@@ -101,7 +103,7 @@ export default function CheckoutPage() {
   if (order) {
     return (
       <div style={{ minHeight: "100dvh", background: "var(--color-cream)" }}>
-        <CheckoutHeader />
+        <HeroCarousel />
         <main className="flex min-h-[calc(100dvh-73px)] items-center justify-center py-12">
           <ConfirmationScreen
             orderNumber={order.number}
@@ -109,6 +111,7 @@ export default function CheckoutPage() {
             total={order.total}
           />
         </main>
+      <FAQSection />
       </div>
     );
   }
@@ -116,17 +119,18 @@ export default function CheckoutPage() {
   if (items.length === 0) {
     return (
       <div style={{ minHeight: "100dvh", background: "var(--color-cream)" }}>
-        <CheckoutHeader />
+        <HeroCarousel />
         <main>
           <EmptyCartState />
         </main>
+      <FAQSection />
       </div>
     );
   }
 
   return (
     <div style={{ minHeight: "100dvh", background: "var(--color-cream)" }}>
-      <CheckoutHeader />
+      <HeroCarousel />
 
       <main className="mx-auto max-w-[1160px] px-6 py-10 md:px-10 md:py-14">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[1fr_380px] lg:gap-14">
@@ -354,6 +358,7 @@ export default function CheckoutPage() {
           <OrderSummaryRail items={items} subtotal={subtotal} total={total} />
         </div>
       </main>
+      <FAQSection />
     </div>
   );
 }

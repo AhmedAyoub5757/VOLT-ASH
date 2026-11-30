@@ -143,8 +143,9 @@ export default function Navbar() {
   return (
     <header
       onMouseEnter={() => {
+        clearIdle();
+        hovering.current = true;
         setVisible(true);
-        if (scrollHideTimer.current) clearTimeout(scrollHideTimer.current);
       }}
       onMouseLeave={handleLeave}
       className={[

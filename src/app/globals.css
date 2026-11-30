@@ -46,7 +46,7 @@ body {
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   background: transparent;
-  color: var(--color-cream, #fffaf0);
+  color: #000;
   border-bottom: 1px solid transparent;
   transition:
     transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),

@@ -2,15 +2,23 @@
 
 import { CATEGORIES } from "@/lib/data/categories";
 
+const ALL_HERO = {
+  name: "All",
+  tagline: "Every category, one edit",
+  image: "/assets/seasonal-drop/voltage-field-1.jpg",
+};
+
 export default function CollectionHero({ slug }: { slug: string }) {
   const category = CATEGORIES.find((c) => c.slug === slug);
-  const name = category?.name ?? slug;
-  const tagline = category?.tagline ?? "";
+  const isAll = slug === "all";
+  const name = isAll ? ALL_HERO.name : (category?.name ?? slug);
+  const tagline = isAll ? ALL_HERO.tagline : (category?.tagline ?? "");
+  const image = isAll ? ALL_HERO.image : `/images/assets/hero/${slug}.jpg`;
 
   return (
     <section className="relative w-full overflow-hidden" style={{ height: "56dvh" }}>
       <img
-        src={`/images/assets/hero/${slug}.jpg`}
+        src={image}
         alt={name}
         className="absolute inset-0 h-full w-full object-cover"
       />
