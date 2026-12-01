@@ -28,7 +28,7 @@ export default function CollectionHero({ slug }: { slug: string }) {
           background: "linear-gradient(0deg, rgba(20,24,18,0.75) 0%, rgba(20,24,18,0.25) 60%, rgba(20,24,18,0.45) 100%)",
         }}
       />
-      <div className="relative z-10 flex h-full flex-col justify-end gap-2 px-[6dvh] pb-[5dvh]">
+      <div className="layout-container relative z-10 flex h-full flex-col justify-end gap-2 pb-[var(--section-space-compact)]">
         <span
           className="text-[11px] font-medium uppercase tracking-[0.4em]"
           style={{ fontFamily: "var(--font-ui)", color: "var(--color-cream)", opacity: 0.75 }}

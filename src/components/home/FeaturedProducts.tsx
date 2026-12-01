@@ -108,7 +108,7 @@ export default function FeaturedProducts() {
       style={{
         background: "#0c130f",
         color: "var(--color-cream)",
-        padding: "clamp(60px, 8dvh, 90px) clamp(24px, 5vw, 84px)",
+        padding: "clamp(60px, 8dvh, 90px) var(--layout-gutter)",
       }}
     >
       {/* ── Parallax Ambient Blurred Backdrop Glows ── */}

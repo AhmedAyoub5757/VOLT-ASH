@@ -137,10 +137,10 @@ export default function SeasonalDrop() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full overflow-hidden"
-      style={{ background: "var(--color-cream)", padding: "8dvh 6dvh" }}
+      className="layout-section relative w-full overflow-hidden"
+      style={{ background: "var(--color-cream)" }}
     >
-      <div className="relative z-10 mx-auto grid w-full max-w-[1180px] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+      <div className="layout-container relative z-10 grid grid-cols-1 items-center gap-[var(--layout-grid-gap)] lg:grid-cols-12 lg:gap-[var(--layout-grid-row-gap)]">
         {/* Left Column: Progress Header, Title, Interactive Look Index & Specs */}
         <motion.div
           style={{ y: copyParallaxY }}

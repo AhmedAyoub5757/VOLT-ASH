@@ -27,5 +27,14 @@
   --tracking-label: 0.12em; /* wide letter-spacing for UI labels */
   --tracking-display: -0.02em; /* tight letter-spacing for large display type */
 
+  /* Shared page layout */
+  --layout-gutter: clamp(1.25rem, 5vw, 5rem);
+  --layout-max: 1320px;
+  --section-space: clamp(4rem, 7.5vw, 7.5rem);
+  --section-space-large: clamp(4.5rem, 8vw, 8rem);
+  --section-space-compact: clamp(2.5rem, 4vw, 4rem);
+  --layout-grid-gap: clamp(1rem, 2vw, 1.75rem);
+  --layout-grid-row-gap: clamp(2rem, 3.5vw, 3rem);
+
   --ease-cinematic: cubic-bezier(0.65, 0, 0.35, 1);
 }

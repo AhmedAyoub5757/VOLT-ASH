@@ -72,7 +72,7 @@ export default function FaqSection() {
       id="faq"
       data-aos-ignore
       style={{ fontFamily: "var(--font-ui)" }}
-      className="relative w-full overflow-hidden bg-[var(--color-cream)] text-[var(--color-ink)] py-24 md:py-32 px-6 md:px-12 border-t border-[var(--color-ink)]/15"
+      className="layout-section--large relative w-full overflow-hidden border-t border-[var(--color-ink)]/15 bg-[var(--color-cream)] text-[var(--color-ink)]"
     >
       {/* Scroll-Linked Ambient Couture Glows */}
       <motion.div
@@ -86,7 +86,7 @@ export default function FaqSection() {
         className="pointer-events-none absolute bottom-10 left-[6%] w-[22rem] h-[22rem] rounded-full bg-[var(--color-red)]/12 blur-3xl"
       />
 
-      <div className="relative max-w-4xl mx-auto">
+      <div className="layout-container relative max-w-4xl">
         {/* 1. Centered Editorial Header */}
         <div className="text-center max-w-2xl mx-auto mb-16 md:mb-20 space-y-5">
           <div className="overflow-hidden">

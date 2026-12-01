@@ -23,7 +23,7 @@ export default function CartPage() {
 
   return (
     <main style={{ paddingTop: "12dvh", paddingBottom: "10dvh", background: "var(--color-cream)", minHeight: "100dvh" }}>
-      <div className="mx-auto max-w-[1300px] px-[6dvh]">
+      <div className="layout-container">
         <CartHero
           itemCount={totalPieces}
           subtotal={subtotal}

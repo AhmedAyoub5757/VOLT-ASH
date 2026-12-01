@@ -212,7 +212,7 @@ export default function ProductPage() {
       </nav>
 
       {/* Main Split Lookbook Layout */}
-      <section className="mx-auto grid max-w-[1280px] grid-cols-1 gap-10 px-6 pt-8 pb-16 md:px-12 lg:grid-cols-12 lg:gap-14 lg:pt-12">
+      <section className="layout-container grid grid-cols-1 gap-[var(--layout-grid-gap)] pt-[var(--section-space-compact)] pb-[var(--section-space)] lg:grid-cols-12 lg:gap-[var(--layout-grid-row-gap)]">
         {/* Left: Gallery */}
         <div className="lg:col-span-7">
           <ProductGallery images={images} name={product.name} />
@@ -392,9 +392,9 @@ export default function ProductPage() {
         </div>
       </section>
 
-      <section className="my-16 w-full md:my-24">
+      <section className="layout-section w-full">
         {/* Aligned Editorial Header */}
-        <div className="mx-auto mb-6 flex w-full max-w-[1200px] items-end justify-between px-6 md:mb-8 md:px-12">
+        <div className="layout-container mb-6 flex items-end justify-between md:mb-8">
           <div>
             <span className="mb-2 block font-[var(--font-ui)] text-[11px] font-medium uppercase tracking-[0.25em] text-[var(--color-green)]">
               Inside the Collection

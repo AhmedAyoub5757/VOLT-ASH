@@ -16,8 +16,8 @@ const itemVariants = {
 
 export default function Testimonials() {
   return (
-    <section className="w-full" style={{ background: "var(--color-cream)", padding: "12dvh 8dvh" }}>
-      <div className="mx-auto max-w-6xl text-center">
+    <section className="layout-section w-full" style={{ background: "var(--color-cream)" }}>
+      <div className="layout-container text-center">
         <span
           className="text-[11px] font-medium uppercase tracking-[0.4em]"
           style={{ fontFamily: "var(--font-ui)", color: "var(--color-green)" }}
@@ -38,7 +38,7 @@ export default function Testimonials() {
         </p>
 
         <motion.div
-          className="mt-[7dvh] grid grid-cols-1 gap-8 md:grid-cols-3"
+          className="mt-[var(--section-space-compact)] grid grid-cols-1 gap-[var(--layout-grid-gap)] md:grid-cols-3"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"

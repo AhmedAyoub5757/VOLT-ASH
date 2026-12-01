@@ -78,7 +78,7 @@ export default function CTABanner() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.6 }}
         transition={{ duration: 0.9, ease: [0.65, 0, 0.35, 1] }}
-        className="relative z-10 flex flex-col items-center gap-6 px-[6dvh] text-center"
+        className="layout-container relative z-10 flex flex-col items-center gap-6 text-center"
       >
         <span
           className="text-[11px] font-medium uppercase tracking-[0.4em]"

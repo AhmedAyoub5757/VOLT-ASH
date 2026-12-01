@@ -11,19 +11,19 @@ export default function CartLineItem({ item }: { item: CartItem }) {
   const product = PRODUCTS.find((p) => p.id === item.productId);
 
   return (
-    <div className="flex gap-6 border-b py-8" style={{ borderColor: "rgba(26,26,26,0.1)" }}>
-      <Link href={`/product/${item.productId}`} className="relative shrink-0 overflow-hidden" style={{ width: 160, aspectRatio: "4 / 5", borderRadius: "14px" }}>
+    <div className="flex gap-4 border-b py-8 sm:gap-6" style={{ borderColor: "rgba(26,26,26,0.1)" }}>
+      <Link href={`/product/${item.productId}`} className="relative shrink-0 overflow-hidden" style={{ width: "clamp(5.5rem, 30vw, 10rem)", aspectRatio: "4 / 5", borderRadius: "14px" }}>
         <img src={getProductImageSrc(item.image)} alt={item.name} className="absolute inset-0 h-full w-full object-cover" />
       </Link>
 
-      <div className="flex flex-1 flex-col justify-between">
+      <div className="flex min-w-0 flex-1 flex-col justify-between">
         <div className="flex items-start justify-between gap-4">
-          <div>
+          <div className="min-w-0">
             <span className="text-[10px] font-medium uppercase tracking-[0.25em]" style={{ fontFamily: "var(--font-ui)", color: "var(--color-green)" }}>
               {product?.categorySlug.replace("-", " ")}
             </span>
             <Link href={`/product/${item.productId}`}>
-              <h3 className="mt-1 text-[1.4rem]" style={{ fontFamily: "var(--font-display)", color: "var(--color-ink)" }}>
+              <h3 className="mt-1 break-words text-[1.25rem] sm:text-[1.4rem]" style={{ fontFamily: "var(--font-display)", color: "var(--color-ink)" }}>
                 {item.name}
               </h3>
             </Link>

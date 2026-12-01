@@ -45,6 +45,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [visible, setVisible] = useState(true);
+  const [scrolled, setScrolled] = useState(false);
   const [onLight, setOnLight] = useState(
     () => pathname !== "/" && !pathname.startsWith("/collections"),
   );
@@ -96,12 +97,14 @@ export default function Navbar() {
 
   useEffect(() => {
     lastY.current = window.scrollY;
+    setScrolled(window.scrollY > TOP_PX);
     setOnLight(surfaceIsLight(window.scrollY));
     if (window.scrollY > TOP_PX) armIdleHide();
 
     const handleScroll = () => {
       const y = window.scrollY;
       const delta = y - lastY.current;
+      setScrolled(y > TOP_PX);
       setOnLight(surfaceIsLight(y));
 
       if (Math.abs(delta) < SCROLL_DELTA) return;
@@ -175,6 +178,7 @@ export default function Navbar() {
         "navbar",
         visible || open ? "navbar--visible" : "navbar--hidden",
         open ? "navbar--open" : "",
+        scrolled && !open ? "navbar--glass" : "",
         !open ? (onLight ? "navbar--light" : "navbar--over-dark") : "",
       ]
         .filter(Boolean)

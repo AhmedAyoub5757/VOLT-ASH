@@ -59,8 +59,8 @@ export default function FilterBar({
       style={{ background: "var(--color-cream)", borderBottom: "1px solid rgba(45,90,39,0.12)" }}
     >
       <div
-        className="mx-auto flex max-w-[1400px] flex-col gap-4 transition-all duration-300"
-        style={{ padding: compact ? "1.2dvh 6dvh" : "2.4dvh 6dvh" }}
+        className="layout-container flex flex-col gap-4 py-3 transition-all duration-300"
+        style={{ paddingBlock: compact ? "0.65rem" : "1rem" }}
       >
         <div className="flex flex-wrap items-center justify-between gap-4">
           {/* Size filter */}

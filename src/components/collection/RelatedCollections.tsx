@@ -5,12 +5,12 @@ export default function RelatedCollections({ currentSlug }: { currentSlug: strin
   const others = CATEGORIES.filter((c) => c.slug !== currentSlug);
 
   return (
-    <section data-navbar-theme="dark" className="w-full" style={{ background: "#090e0b", padding: "10dvh 6dvh" }}>
-      <div className="mx-auto flex max-w-[1400px] flex-col gap-8">
+    <section data-navbar-theme="dark" className="layout-section w-full" style={{ background: "#090e0b" }}>
+      <div className="layout-container flex flex-col gap-8">
         <span className="text-[11px] font-medium uppercase tracking-[0.4em] text-center" style={{ fontFamily: "var(--font-ui)", color: "var(--color-cream)" }}>
           Explore More
         </span>
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
+        <div className="grid grid-cols-2 gap-[var(--layout-grid-gap)] md:grid-cols-5">
           {others.map((cat) => (
             <Link
               key={cat.slug}

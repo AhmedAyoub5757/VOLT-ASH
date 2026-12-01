@@ -47,7 +47,7 @@ export default function CategoryRings() {
 
   return (
     <section
-      className="relative w-full overflow-hidden py-24 md:py-32 px-6 md:px-12"
+      className="layout-section--large relative w-full overflow-hidden"
       style={{ background: "var(--color-cream)" }}
     >
       {/* Ambient floating shapes */}
@@ -80,7 +80,7 @@ export default function CategoryRings() {
         </AnimatePresence>
       </div>
 
-      <div className="relative z-10 mx-auto flex max-w-[1400px] flex-col items-center gap-16 md:gap-20">
+      <div className="layout-container relative z-10 flex flex-col items-center gap-16 md:gap-20">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}

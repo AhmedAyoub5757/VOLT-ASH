@@ -31,7 +31,7 @@ export default function BrandManifesto() {
       />
 
       {/* Content */}
-      <div className="relative z-10 mx-auto flex max-w-[720px] flex-col items-center gap-8 px-[6dvh] text-center">
+      <div className="layout-container relative z-10 flex max-w-[720px] flex-col items-center gap-8 text-center">
         <motion.span
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}

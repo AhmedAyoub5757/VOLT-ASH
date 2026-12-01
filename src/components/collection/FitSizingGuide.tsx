@@ -2,8 +2,8 @@ import { SIZE_ROWS as ROWS, FIT_NOTES } from "@/lib/data/sizing";
 
 export default function FitSizingGuide() {
   return (
-    <section className="w-full" style={{ background: "var(--color-cream)", padding: "10dvh 6dvh" }}>
-      <div className="mx-auto flex max-w-[1000px] flex-col gap-10">
+    <section className="layout-section w-full" style={{ background: "var(--color-cream)" }}>
+      <div className="layout-container flex max-w-[1000px] flex-col gap-10">
         <div className="flex flex-col gap-3 text-center">
           <span className="text-[11px] font-medium uppercase tracking-[0.4em]" style={{ fontFamily: "var(--font-ui)", color: "var(--color-green)" }}>
             Fit &amp; Sizing

@@ -32,8 +32,8 @@ export default function CardPreview({
         onMouseLeave={() => setTilt({ x: 0, y: 0 })}
         className="relative mx-auto"
         style={{
-          width: 340,
-          height: 210,
+          width: "min(340px, 100%)",
+          aspectRatio: "34 / 21",
           borderRadius: 18,
           transformStyle: "preserve-3d",
           transform: `rotateX(${tilt.x}deg) rotateY(${flipped ? 180 + tilt.y : tilt.y}deg)`,

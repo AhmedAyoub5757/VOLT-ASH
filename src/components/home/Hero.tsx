@@ -623,9 +623,9 @@ function SlideFrame({
 function SlideContent({ slide, onExplore }: { slide: HeroSlide; onExplore: () => void }) {
   const cream = "var(--color-cream)";
   return (
-    <div className="relative h-full w-full p-[5.5dvh_6dvh] max-sm:p-[3dvh]" style={{ color: cream }}>
+    <div className="relative h-full w-full p-[5.5dvh_6dvh] max-sm:p-4" style={{ color: cream }}>
       {/* Top-left: season + eyebrow */}
-      <div className="absolute left-[6dvh] top-[5.5dvh] flex flex-col gap-3 max-sm:left-[3dvh] max-sm:top-[3dvh] max-sm:gap-2" data-reveal>
+      <div className="absolute left-[6dvh] top-[5.5dvh] flex flex-col gap-3 max-sm:left-4 max-sm:top-4 max-sm:gap-2" data-reveal>
         <div className="text-[clamp(1.1rem,2.1dvh,2rem)] leading-none" style={{ fontFamily: "var(--font-display)", fontStyle: "italic", color: cream, opacity: 0.9 }}>
           {slide.season}
         </div>
@@ -635,22 +635,22 @@ function SlideContent({ slide, onExplore }: { slide: HeroSlide; onExplore: () =>
       </div>
 
       {/* Center-left: category + title + stylist/category row */}
-      <div className="absolute left-[6dvh] flex flex-col gap-5 max-sm:left-[3dvh] max-sm:gap-3" style={{ bottom: "9dvh" }} data-reveal>
+      <div className="absolute left-[6dvh] right-[6dvh] flex flex-col gap-5 max-sm:left-4 max-sm:right-4 max-sm:gap-3" style={{ bottom: "9dvh" }} data-reveal>
         <div className="text-[10px] max-sm:text-[8.5px] font-medium uppercase tracking-[0.4em] max-sm:tracking-[0.28em]" style={{ fontFamily: "var(--font-ui)", color: "rgba(255,250,240,0.55)" }}>
           {slide.category}
         </div>
         <h2
-          className="font-semibold uppercase text-[clamp(2.2rem,8.5dvh,9rem)] max-sm:text-[clamp(1.5rem,5.5dvh,2.4rem)]"
+          className="font-semibold uppercase text-[clamp(2.2rem,8.5dvh,9rem)] max-sm:text-[clamp(1.35rem,5.5dvh,2rem)]"
           style={{ fontFamily: "var(--font-display)", lineHeight: 0.92, letterSpacing: "-0.02em", color: cream }}
         >
           {slide.titleLines.map((line, i) => <span key={i} className="block">{line}</span>)}
         </h2>
         <div className="flex flex-col gap-1.5 text-[10px] max-sm:text-[8.5px] font-medium uppercase tracking-[0.32em] max-sm:tracking-[0.22em]" style={{ fontFamily: "var(--font-ui)" }}>
-          <div className="flex items-baseline gap-3 max-sm:gap-2">
+          <div className="flex items-baseline gap-3 max-sm:flex-wrap max-sm:gap-x-2">
             <span style={{ color: "rgba(255,250,240,0.45)" }}>STYLED BY</span>
             <span style={{ color: "rgba(255,250,240,0.9)" }}>{slide.stylist}</span>
           </div>
-          <div className="flex items-baseline gap-3 max-sm:gap-2">
+          <div className="flex items-baseline gap-3 max-sm:flex-wrap max-sm:gap-x-2">
             <span style={{ color: "rgba(255,250,240,0.45)" }}>COLORWAY</span>
             <span style={{ color: "rgba(255,250,240,0.9)" }}>{slide.stats.colorway}</span>
           </div>

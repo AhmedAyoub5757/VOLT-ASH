@@ -45,11 +45,11 @@ export default function CollectionPage() {
         resultCount={filtered.length}
       />
 
-      <section className="w-full" style={{ background: "var(--color-cream)", padding: "6dvh 6dvh 10dvh" }}>
+      <section className="layout-section w-full" style={{ background: "var(--color-cream)" }}>
         {filtered.length === 0 ? (
           <EmptyState onReset={resetAll} />
         ) : (
-          <div className="mx-auto grid max-w-[1400px] grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
+          <div className="layout-container grid grid-cols-2 gap-x-[var(--layout-grid-gap)] gap-y-[var(--layout-grid-row-gap)] md:grid-cols-3 lg:grid-cols-4">
             {filtered.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

@@ -104,7 +104,7 @@ export default function ReviewsSection({ reviews }: { reviews: Review[] }) {
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-[1280px] px-6 py-20 md:px-12 md:py-32">
+      <div className="layout-container layout-section relative z-10">
         {/* Top Micro-Header */}
         <div className="mb-14 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-cream)]/20 pb-5">
           <div className="flex items-center gap-3">

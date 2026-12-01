@@ -8,7 +8,7 @@ import Footer from "@/components/layout/Footer";
 import "@/lib/animations/gsapUtils";
 import Preloader from "@/components/layout/Preloader";
 import AOSProvider from "@/components/layout/AOSProvider";
-
+import { DEFAULT_DESCRIPTION, SITE_URL } from "@/lib/seo";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -26,8 +26,60 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: "VOLT & ASH",
-  description: "Engineered for motion.",
+  metadataBase: SITE_URL,
+  title: {
+    default: "VOLT & ASH | Contemporary Clothing, Engineered for Motion",
+    template: "%s | VOLT & ASH",
+  },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: "VOLT & ASH",
+  category: "fashion",
+  creator: "VOLT & ASH",
+  publisher: "VOLT & ASH",
+  keywords: [
+    "VOLT & ASH",
+    "contemporary fashion",
+    "designer clothing",
+    "streetwear",
+    "fashion collection",
+    "engineered for motion",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: "VOLT & ASH",
+    title: "VOLT & ASH | Contemporary Clothing, Engineered for Motion",
+    description: DEFAULT_DESCRIPTION,
+    images: [
+      {
+        url: "/images/assets/hero/streetwear.jpg",
+        width: 1328,
+        height: 736,
+        alt: "VOLT & ASH contemporary fashion collection",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "VOLT & ASH | Contemporary Clothing, Engineered for Motion",
+    description: DEFAULT_DESCRIPTION,
+    images: ["/images/assets/hero/streetwear.jpg"],
+  },
 };
 
 export default function RootLayout({

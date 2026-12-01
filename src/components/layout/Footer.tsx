@@ -94,8 +94,8 @@ export default function Footer() {
       </div>
 
       {/* 2. Main Crimson Footer Body */}
-      <div className="bg-[var(--color-red)] text-[var(--color-cream)] pt-6 pb-8 px-6 md:px-12">
-        <div className="max-w-[1440px] mx-auto">
+      <div className="bg-[var(--color-red)] pt-6 pb-8 text-[var(--color-cream)]">
+        <div className="layout-container">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 items-start pb-14">
             {/* Left Column: Navigation with Lucide ArrowRight on Hover */}
             <motion.div
@@ -227,7 +227,7 @@ export default function Footer() {
               style={{
                 fontFamily: "var(--font-display)",
                 letterSpacing: "var(--tracking-display)",
-                fontSize: "clamp(2.85rem, 11.4vw, 11.5rem)",
+                fontSize: "clamp(1.7rem, 10.8vw, 11.5rem)",
               }}
               className="w-full flex justify-between items-baseline font-bold uppercase leading-[0.84] text-[#fffaf0] select-none"
             >
