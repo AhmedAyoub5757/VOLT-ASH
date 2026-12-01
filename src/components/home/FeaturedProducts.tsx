@@ -23,12 +23,8 @@ export default function FeaturedProducts() {
   const sectionRef = useRef<HTMLElement | null>(null);
 
   const activeIdxRef = useRef(0);
-  activeIdxRef.current = activeIdx;
-
   const isWipingRef = useRef(false);
-  isWipingRef.current = isWiping;
-
-  const startTimeRef = useRef<number>(0);
+  const startTimeRef = useRef<number | null>(null);
   const rafRef = useRef<number>(0);
 
   const active = FEATURED_PRODUCTS[displayedIdx];
@@ -50,6 +46,8 @@ export default function FeaturedProducts() {
   // Vertical wipe transition (top-to-bottom or bottom-to-top)
   const triggerTransition = useCallback((nextIdx: number, dir: "down" | "up" = "down") => {
     if (nextIdx === activeIdxRef.current || isWipingRef.current) return;
+    activeIdxRef.current = nextIdx;
+    isWipingRef.current = true;
     setIsWiping(true);
     setWipeDirection(dir);
     setActiveIdx(nextIdx);
@@ -61,15 +59,15 @@ export default function FeaturedProducts() {
 
     // End of wipe
     setTimeout(() => {
+      isWipingRef.current = false;
       setIsWiping(false);
     }, 900);
   }, []);
 
   // Frame-by-frame progress loop
   useEffect(() => {
-    startTimeRef.current = performance.now();
-
     const loop = (time: number) => {
+      if (startTimeRef.current === null) startTimeRef.current = time;
       const elapsed = time - startTimeRef.current;
       const p = Math.min(1, elapsed / AUTO_ROTATE_MS);
       setProgress(p);
@@ -77,7 +75,7 @@ export default function FeaturedProducts() {
       if (elapsed >= AUTO_ROTATE_MS) {
         const next = (activeIdxRef.current + 1) % FEATURED_PRODUCTS.length;
         triggerTransition(next, "down");
-        startTimeRef.current = performance.now();
+        startTimeRef.current = time;
         setProgress(0);
       }
 
@@ -95,7 +93,7 @@ export default function FeaturedProducts() {
     if (idx === activeIdx) return;
     const dir = idx >= activeIdx ? "down" : "up";
     triggerTransition(idx, dir);
-    startTimeRef.current = performance.now();
+    startTimeRef.current = null;
     setProgress(0);
   };
 
@@ -166,25 +164,19 @@ export default function FeaturedProducts() {
       <div className="relative flex-1 w-full grid grid-cols-1 md:grid-cols-3 items-center justify-items-center gap-4 my-auto">
         
         {/* ── LHS (Equal 1/3 Width): Multi-line Natural Wrapping Vertical Title ── */}
-        <div className="w-full flex items-center justify-center h-[62dvh] max-h-[580px] z-10">
+        <div className="z-10 flex min-h-14 w-full items-center justify-center md:h-[62dvh] md:max-h-[580px]">
           <Link
             href={`/collections/${active.categorySlug}`}
-            className="group relative flex items-center justify-center h-full w-full max-w-[280px] cursor-pointer select-none"
-            style={{
-              writingMode: "vertical-rl",
-              transform: "rotate(180deg)",
-            }}
+            className="group relative flex min-h-14 w-full cursor-pointer select-none items-center justify-center [writing-mode:horizontal-tb] md:h-full md:max-w-[280px] md:[writing-mode:vertical-rl] md:[transform:rotate(180deg)]"
           >
             {/* Multi-line vertical text wrapping with zero truncation */}
             <h3
               key={active.id}
-              className="font-normal uppercase tracking-tight text-[var(--color-cream)] transition-all duration-500 ease-out group-hover:text-[var(--color-red)] text-center"
+              className="text-center font-normal uppercase tracking-tight text-[clamp(1.25rem,3.5vw,3.6rem)] text-[var(--color-cream)] transition-all duration-500 ease-out group-hover:text-[var(--color-red)]"
               style={{
                 fontFamily: "var(--font-display)",
-                fontSize: "clamp(2.2rem, 3.5vw, 3.6rem)",
                 lineHeight: 0.95,
                 letterSpacing: "-0.02em",
-                maxHeight: "56dvh",
                 overflowWrap: "break-word",
                 wordBreak: "break-word",
                 opacity: isWiping ? 0.2 : 1,
@@ -248,8 +240,8 @@ export default function FeaturedProducts() {
         </div>
 
         {/* ── RHS (Equal 1/3 Width): Tight, Elegant Naked Avatar Column ── */}
-        <div className="w-full flex items-center justify-center h-[62dvh] max-h-[580px] z-10">
-          <div className="flex flex-col items-center justify-center gap-3.5 sm:gap-4">
+        <div className="z-10 flex min-h-12 w-full items-center justify-center md:h-[62dvh] md:max-h-[580px]">
+          <div className="flex flex-row flex-wrap items-center justify-center gap-2 sm:gap-3 md:flex-col md:gap-3.5">
             {FEATURED_PRODUCTS.map((prod, i) => {
               const isSelected = i === activeIdx;
               const strokeDashoffset = isSelected ? CIRCUMFERENCE * (1 - progress) : CIRCUMFERENCE;

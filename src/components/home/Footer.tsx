@@ -6,7 +6,7 @@ import {
   Twitter,
   Instagram,
   Linkedin,
-} from "lucide-react";
+} from "lucide-brands";
 
 // Simple data for link groups – replace with real routes as needed
 const LINK_GROUPS = [

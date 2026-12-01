@@ -9,14 +9,16 @@ const PARTICLE_COLORS = ["var(--color-red)", "var(--color-green)", "var(--color-
 
 function Particle({ i }: { i: number }) {
   const angle = (i / 24) * Math.PI * 2;
-  const distance = 120 + Math.random() * 80;
+  const distance = 120 + ((i * 37) % 80);
   const x = Math.cos(angle) * distance;
   const y = Math.sin(angle) * distance;
+  const rotation = (i * 67) % 360;
+  const duration = 1.1 + ((i * 17) % 40) / 100;
   return (
     <motion.div
       initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
-      animate={{ x, y, opacity: 0, scale: 0.3, rotate: Math.random() * 360 }}
-      transition={{ duration: 1.1 + Math.random() * 0.4, ease: "easeOut" }}
+      animate={{ x, y, opacity: 0, scale: 0.3, rotate: rotation }}
+      transition={{ duration, ease: "easeOut" }}
       style={{
         position: "absolute",
         width: 7,

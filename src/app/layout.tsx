@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Space_Grotesk, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import "aos/dist/aos.css";
 import SmoothScrollProvider from "@/components/layout/SmoothScrollProvider";
-import Navbar from "@/components/layout/Navbar";
+import Navbar, { NavbarFallback } from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import "@/lib/animations/gsapUtils";
 import Preloader from "@/components/layout/Preloader";
@@ -92,8 +93,12 @@ export default function RootLayout({
       <body>
         <Preloader />
         <SmoothScrollProvider>
-          <Navbar />
-          <AOSProvider />
+          <Suspense fallback={<NavbarFallback />}>
+            <Navbar />
+          </Suspense>
+          <Suspense fallback={null}>
+            <AOSProvider />
+          </Suspense>
           {children}
           <Footer />
         </SmoothScrollProvider>

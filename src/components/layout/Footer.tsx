@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
@@ -58,6 +58,16 @@ const CINEMATIC_EASE = [0.65, 0, 0.35, 1] as const;
 const BRAND_LETTERS = "FASHION HOUSE".split("");
 
 export default function Footer() {
+  const [currentYear, setCurrentYear] = useState<number | null>(null);
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      setCurrentYear(new Date().getFullYear());
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
   return (
     <footer
       style={{ fontFamily: "var(--font-ui)" }}
@@ -207,7 +217,7 @@ export default function Footer() {
               </div>
 
               <p className="text-lg sm:text-xl font-bold tracking-tight text-[var(--color-cream)]">
-                © {new Date().getFullYear()} Fashion House
+                © {currentYear ? `${currentYear} ` : ""}Fashion House
               </p>
 
               <div className="inline-flex items-center gap-2 border-[1.5px] border-[#1a1a1a] bg-[#1a1a1a] text-[#fffaf0] px-3 py-1 rounded text-[10px] font-bold uppercase tracking-widest cursor-default">

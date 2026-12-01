@@ -241,7 +241,7 @@ export default function ReviewsSection({ reviews }: { reviews: Review[] }) {
                     const active = i === index;
                     return (
                       <button
-                        key={r.id ?? i}
+                        key={`${r.author}-${i}`}
                         type="button"
                         onClick={() => goTo(i)}
                         aria-label={`Show review ${i + 1} by ${r.author}`}
@@ -333,17 +333,6 @@ export default function ReviewsSection({ reviews }: { reviews: Review[] }) {
                   >
                     {current.author}
                   </p>
-                  {current.date && (
-                    <time
-                      className="text-[11px]"
-                      style={{
-                        fontFamily: "var(--font-ui)",
-                        color: "rgba(255, 250, 240, 0.65)",
-                      }}
-                    >
-                      {current.date}
-                    </time>
-                  )}
                 </div>
               </div>
 

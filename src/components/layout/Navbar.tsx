@@ -41,6 +41,34 @@ function categoryBySlug(slug: string) {
   return CATEGORIES.find((category) => category.slug === slug);
 }
 
+export function NavbarFallback() {
+  return (
+    <header
+      className="navbar navbar--visible navbar--glass navbar--light"
+      aria-hidden="true"
+    >
+      <nav className="navbar__links navbar__links--left">
+        <span className="navbar__shop-trigger">SHOP</span>
+        <span>COLLECTIONS</span>
+      </nav>
+      <span className="navbar__logo">
+        <Image
+          src="/assets/brand/logo-mark.png"
+          alt=""
+          width={78}
+          height={42}
+          sizes="78px"
+          style={{ height: 42, width: "auto" }}
+        />
+      </span>
+      <div className="navbar__icons">
+        <Lock size={18} strokeWidth={1.6} />
+        <ShoppingBag size={19} strokeWidth={1.5} />
+      </div>
+    </header>
+  );
+}
+
 export default function Navbar() {
   const count = useCartStore((s) => s.totalCount());
   const pathname = usePathname();

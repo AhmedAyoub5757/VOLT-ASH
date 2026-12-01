@@ -6,6 +6,8 @@ declare module "aos" {
     once?: boolean;
     mirror?: boolean;
     anchorPlacement?: string;
+    disableMutationObserver?: boolean;
+    throttleDelay?: number;
   }
 
   const AOS: {

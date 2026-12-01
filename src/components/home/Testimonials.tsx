@@ -10,9 +10,11 @@ const containerVariants = {
   visible: { transition: { staggerChildren: 0.2 } },
 };
 
+const ITEM_EASE = [0.65, 0, 0.35, 1] as const;
+
 const itemVariants = {
   hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.65, 0, 0.35, 1] } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: ITEM_EASE } },
 };
 
 export default function Testimonials() {
@@ -48,8 +50,7 @@ export default function Testimonials() {
           {TESTIMONIALS.map((testimonial) => (
             <motion.div
               key={testimonial.id}
-              className="relative overflow-hidden"
-              style={{ borderRadius: "20px", aspectRatio: "4 / 5" }}
+              className="relative aspect-[5/4] overflow-hidden rounded-[20px] md:aspect-[4/5]"
               variants={itemVariants}
             >
               <Image
