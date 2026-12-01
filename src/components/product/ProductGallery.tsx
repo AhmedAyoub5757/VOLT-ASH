@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export default function ProductGallery({
@@ -25,10 +26,13 @@ export default function ProductGallery({
         className="group relative aspect-[4/5] w-full overflow-hidden rounded-[24px] border border-[var(--color-ink)]/12"
         style={{ background: "rgba(255, 147, 164, 0.16)" }}
       >
-        <img
+        <Image
           src={images[active]}
           alt={`${name} — look ${active + 1}`}
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+          fill
+          sizes="(max-width: 768px) 100vw, 50vw"
+          preload={active === 0}
+          className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
           style={{ transitionTimingFunction: "var(--ease-cinematic)" }}
         />
 
@@ -96,9 +100,11 @@ export default function ProductGallery({
                   opacity: isSelected ? 1 : 0.65,
                 }}
               >
-                <img
+                <Image
                   src={img}
                   alt=""
+                  width={64}
+                  height={80}
                   className="h-full w-full object-cover"
                 />
               </button>

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { Quote } from "lucide-react";
 import { TESTIMONIALS } from "@/lib/data/testimonials";
 
@@ -51,10 +52,12 @@ export default function Testimonials() {
               style={{ borderRadius: "20px", aspectRatio: "4 / 5" }}
               variants={itemVariants}
             >
-              <img
+              <Image
                 src={testimonial.imageSrc}
                 alt={testimonial.name}
-                className="absolute inset-0 h-full w-full object-cover"
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover"
               />
               <div
                 className="absolute inset-0"

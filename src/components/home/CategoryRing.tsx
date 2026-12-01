@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { RING_CATEGORIES, type RingCategory } from "@/lib/data/ringCategories";
@@ -534,10 +535,12 @@ export default function CategoryRing() {
                   "inset 0 0 7px rgba(0,0,0,.40), 0 0 0 1px rgba(255,255,255,.16), 0 2px 6px rgba(0,0,0,.45)",
               }}
             >
-              <img
+              <Image
                 src={cat.image}
                 alt={cat.title}
-                className="vis-med-img h-full w-full object-cover pointer-events-none"
+                fill
+                sizes="100px"
+                className="vis-med-img object-cover pointer-events-none"
                 style={{
                   objectPosition: cat.thumbFocus,
                   transform: `scale(${cat.thumbScale})`,

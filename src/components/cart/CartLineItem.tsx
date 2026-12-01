@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { CartItem, useCartStore } from "@/lib/store/cartStore";
 import { getProductImageSrc, PRODUCTS } from "@/lib/data/products";
@@ -13,7 +14,13 @@ export default function CartLineItem({ item }: { item: CartItem }) {
   return (
     <div className="flex gap-4 border-b py-8 sm:gap-6" style={{ borderColor: "rgba(26,26,26,0.1)" }}>
       <Link href={`/product/${item.productId}`} className="relative shrink-0 overflow-hidden" style={{ width: "clamp(5.5rem, 30vw, 10rem)", aspectRatio: "4 / 5", borderRadius: "14px" }}>
-        <img src={getProductImageSrc(item.image)} alt={item.name} className="absolute inset-0 h-full w-full object-cover" />
+        <Image
+          src={getProductImageSrc(item.image)}
+          alt={item.name}
+          fill
+          sizes="(max-width: 640px) 30vw, 160px"
+          className="object-cover"
+        />
       </Link>
 
       <div className="flex min-w-0 flex-1 flex-col justify-between">

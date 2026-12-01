@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import {
   AnimatePresence,
   motion,
@@ -493,23 +494,29 @@ export default function SeasonalDrop() {
                 className="relative h-full w-full"
               >
                 {/* Signal-Red ghost offset during arrival */}
-                <motion.img
-                  src={currentSlide.src}
-                  alt=""
+                <motion.div
                   aria-hidden="true"
                   initial={{ opacity: 0.45, x: 10 }}
                   animate={{ opacity: 0, x: 0 }}
                   transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
-                  className="pointer-events-none absolute inset-0 h-full w-full object-cover mix-blend-screen select-none"
-                  style={{
-                    filter: "sepia(100%) hue-rotate(-35deg) saturate(3)",
-                  }}
-                />
+                  className="pointer-events-none absolute inset-0"
+                >
+                  <Image
+                    src={currentSlide.src}
+                    alt=""
+                    fill
+                    sizes="(max-width: 768px) 90vw, 55vw"
+                    className="object-cover mix-blend-screen select-none"
+                    style={{ filter: "sepia(100%) hue-rotate(-35deg) saturate(3)" }}
+                  />
+                </motion.div>
 
-                <img
+                <Image
                   src={currentSlide.src}
                   alt={currentSlide.alt}
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out select-none group-hover:scale-[1.03]"
+                  fill
+                  sizes="(max-width: 768px) 90vw, 55vw"
+                  className="object-cover transition-transform duration-700 ease-out select-none group-hover:scale-[1.03]"
                 />
               </motion.div>
             </AnimatePresence>
@@ -595,10 +602,12 @@ export default function SeasonalDrop() {
                             : "1px solid rgba(26,26,26,0.14)",
                         }}
                       >
-                        <img
+                        <Image
                           src={slide.src}
                           alt={slide.alt}
-                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          fill
+                          sizes="80px"
+                          className="object-cover transition-transform duration-300 group-hover:scale-105"
                         />
                         <span
                           className="pointer-events-none absolute bottom-1 left-1 rounded px-1 py-0.5 font-mono text-[8px] uppercase tracking-wider"

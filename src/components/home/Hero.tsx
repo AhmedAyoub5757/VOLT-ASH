@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import Image from "next/image";
 import { X, ChevronUp, ChevronDown, Hand } from "lucide-react";
 import { HERO_SLIDES, type HeroSlide } from "@/lib/data/heroSlides";
 
@@ -598,14 +599,16 @@ function SlideFrame({
             willChange: "transform",
           }}
         >
-          <img
+          <Image
             src={`/images/assets/hero/${slide.imageAsset}`}
             alt=""
-            loading="eager"
-            decoding="async"
+            fill
+            sizes="(max-width: 768px) 100vw, 52vw"
+            loading={isFirst ? "eager" : "lazy"}
             fetchPriority={isFirst ? "high" : "auto"}
             draggable={false}
-            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center", display: "block" }}
+            className="object-cover"
+            style={{ objectPosition: "top center" }}
           />
           <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(10,12,9,0.35) 0%, rgba(10,12,9,0.02) 25%, rgba(10,12,9,0.02) 70%, rgba(10,12,9,0.5) 100%)" }} />
           <div className="absolute inset-0" style={{ background: "radial-gradient(80% 70% at 50% 50%, transparent 45%, rgba(10,12,9,0.4) 100%)" }} />
@@ -747,7 +750,15 @@ function DetailsPanel({ open, slide, onClose }: { open: boolean; slide: HeroSlid
           <>
             <div className="h-full w-full overflow-y-auto" style={{ overscrollBehavior: "contain", touchAction: "pan-y" }}>
               <div className="relative w-full overflow-hidden" style={{ height: "35dvh" }}>
-                <img src={`/images/assets/hero/${slide.imageAsset}`} alt="" draggable={false} className="absolute inset-0 h-full w-full" style={{ objectFit: "cover" }} />
+                <Image
+                  src={`/images/assets/hero/${slide.imageAsset}`}
+                  alt=""
+                  fill
+                  sizes="52vw"
+                  loading="lazy"
+                  draggable={false}
+                  className="object-cover"
+                />
                 <div className="absolute inset-x-0 bottom-0 h-1/2" style={{ background: "linear-gradient(180deg, rgba(10,12,9,0) 0%, rgba(10,12,9,0.85) 80%, rgba(10,12,9,1) 100%)" }} />
               </div>
               <div className="px-[3.5dvh] pb-[4dvh] pt-[1dvh]" style={{ color: "var(--color-cream)" }}>

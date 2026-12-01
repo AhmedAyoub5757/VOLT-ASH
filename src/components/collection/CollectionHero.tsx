@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { CATEGORIES } from "@/lib/data/categories";
 
 const ALL_HERO = {
@@ -17,10 +18,13 @@ export default function CollectionHero({ slug }: { slug: string }) {
 
   return (
     <section data-navbar-theme="dark" className="relative w-full overflow-hidden" style={{ height: "56dvh" }}>
-      <img
+      <Image
         src={image}
         alt={name}
-        className="absolute inset-0 h-full w-full object-cover"
+        fill
+        sizes="100vw"
+        preload
+        className="object-cover"
       />
       <div
         className="absolute inset-0"

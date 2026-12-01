@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { CATEGORIES } from "@/lib/data/categories";
 
 export default function RelatedCollections({ currentSlug }: { currentSlug: string }) {
@@ -18,7 +19,13 @@ export default function RelatedCollections({ currentSlug }: { currentSlug: strin
               className="group relative overflow-hidden rounded-[16px]"
               style={{ aspectRatio: "3 / 4" }}
             >
-              <img src={`/images/assets/hero/${cat.slug}.jpg`} alt={cat.name} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <Image
+                src={`/images/assets/hero/${cat.slug}.jpg`}
+                alt={cat.name}
+                fill
+                sizes="(max-width: 768px) 50vw, 20vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
               <div className="absolute inset-0" style={{ background: "linear-gradient(0deg, rgba(20,24,18,0.7) 0%, transparent 60%)" }} />
               <span
                 className="absolute bottom-3 left-3 text-[13px] font-medium uppercase tracking-[0.1em]"

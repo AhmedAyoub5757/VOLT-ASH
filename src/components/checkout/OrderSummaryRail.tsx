@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import type { CartItem } from "@/lib/store/cartStore";
 import { getProductImageSrc } from "@/lib/data/products";
 
@@ -57,9 +58,11 @@ export default function OrderSummaryRail({ items, subtotal, total }: { items: Ca
               style={{ background: "rgba(26,26,26,0.06)" }}
             >
               {item.image ? (
-                <img
+                <Image
                   src={getProductImageSrc(item.image)}
                   alt={item.name}
+                  width={56}
+                  height={64}
                   className="h-full w-full object-cover"
                 />
               ) : (

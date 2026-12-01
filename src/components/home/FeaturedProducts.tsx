@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { FEATURED_PRODUCTS } from "@/lib/data/featuredProducts";
 import { PRODUCTS } from "@/lib/data/products";
 import QuickAddButton from "@/components/product/QuickAddButton";
@@ -209,10 +210,12 @@ export default function FeaturedProducts() {
           >
             <div className="absolute inset-0 overflow-hidden rounded-[18px]">
               {/* The Photograph — Clean, unobstructed */}
-              <img
+              <Image
                 src={`/assets/featured/${active.imageAsset}`}
                 alt={active.name}
-                className="h-full w-full object-cover select-none transition-transform duration-700 ease-out"
+                fill
+                sizes="(max-width: 1024px) 60vw, 33vw"
+                className="object-cover select-none transition-transform duration-700 ease-out"
                 style={{
                   objectPosition: "center",
                   transform: `scale(${isWiping ? 1.04 : 1})`,
@@ -296,9 +299,11 @@ export default function FeaturedProducts() {
                       filter: isSelected ? "none" : "grayscale(0.75)",
                     }}
                   >
-                    <img
+                    <Image
                       src={`/assets/featured/${prod.imageAsset}`}
                       alt={prod.name}
+                      width={44}
+                      height={44}
                       className="h-full w-full object-cover"
                     />
                   </span>

@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -209,9 +210,12 @@ export default function Navbar() {
       </nav>
 
       <Link href="/" className="navbar__logo">
-        <img
+        <Image
           src="/assets/brand/logo-mark.png"
           alt="VOLT & ASH"
+          width={78}
+          height={42}
+          sizes="78px"
           style={{ height: 42, width: "auto" }}
         />
       </Link>
@@ -335,7 +339,12 @@ export default function Navbar() {
                         className="navbar__card navbar__card--tall"
                         onClick={() => setOpen(false)}
                       >
-                        <img src={item.image} alt="" />
+                        <Image
+                          src={item.image}
+                          alt=""
+                          fill
+                          sizes="(max-width: 900px) 50vw, 25vw"
+                        />
                         <span className="navbar__card-shade" />
                         <span className="navbar__card-copy">
                           <span className="navbar__card-kicker">
@@ -373,7 +382,12 @@ export default function Navbar() {
                           className="navbar__card navbar__card--wide"
                           onClick={() => setOpen(false)}
                         >
-                          <img src={item.image} alt="" />
+                          <Image
+                            src={item.image}
+                            alt=""
+                            fill
+                            sizes="(max-width: 900px) 50vw, 25vw"
+                          />
                           <span className="navbar__card-shade" />
                           <span className="navbar__card-copy">
                             <span className="navbar__card-kicker">

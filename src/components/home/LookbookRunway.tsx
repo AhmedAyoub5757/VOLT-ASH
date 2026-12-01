@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { MousePointer, ArrowRight } from "lucide-react";
 import { LOOKS } from "@/lib/data/lookbook";
 
@@ -267,14 +268,14 @@ export default function LookbookRunway() {
                   willChange: "transform",
                 }}
               >
-                <img
+                <Image
                   src={`/assets/lookbook/models/${look.modelImage}`}
                   alt=""
+                  fill
+                  sizes="(max-width: 768px) 80vw, 40vw"
+                  loading="lazy"
                   draggable={false}
                   style={{
-                    display: "block",
-                    width: "100%",
-                    height: "100%",
                     objectFit: "contain",
                     objectPosition: "bottom",
                     pointerEvents: "none",
@@ -440,15 +441,17 @@ export default function LookbookRunway() {
                   justifyContent: "center",
                   minHeight: 0,
                   padding: "10px 0",
+                  position: "relative",
                 }}
               >
-                <img
+                <Image
                   src={`/assets/lookbook/products/${item.image}`}
                   alt={item.name}
+                  fill
+                  sizes="(max-width: 768px) 40vw, 25vw"
+                  loading="lazy"
                   draggable={false}
                   style={{
-                    maxHeight: "100%",
-                    maxWidth: "100%",
                     objectFit: "contain",
                     filter: "drop-shadow(0 10px 20px rgba(0,0,0,0.08))",
                   }}

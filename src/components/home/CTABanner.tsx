@@ -2,8 +2,10 @@
 
 import { useState, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import DeferredBackgroundVideo from "@/components/layout/DeferredBackgroundVideo";
 
 const PREVIEW_IMAGES = [
   "/assets/featured/streetwear-product.jpg",
@@ -49,22 +51,11 @@ export default function CTABanner() {
       style={{ minHeight: "78dvh" }}
       onMouseMove={handleMouseMove}
     >
-      <video
+      <DeferredBackgroundVideo
+        src="/assets/cta/cta-banner.mp4"
+        poster="/assets/cta/cta-poster.webp"
         className="absolute inset-0 h-full w-full object-cover"
-        autoPlay
-        muted
-        loop
-        playsInline
-        aria-hidden="true"
-      >
-        <source src="/assets/cta/cta-banner.mp4" type="video/mp4" />
-        {/* Fallback image for browsers that don't support video */}
-        <img
-          src="/assets/cta/cta-banner.jpg"
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-      </video>
+      />
       <div
         className="absolute inset-0"
         style={{
@@ -128,15 +119,15 @@ export default function CTABanner() {
           boxShadow: "0 10px 30px rgba(0,0,0,0.35)",
         }}
       >
-        {PREVIEW_IMAGES.map((src, i) => (
-          <img
-            key={src}
-            src={src}
+        {hovering && (
+          <Image
+            src={PREVIEW_IMAGES[previewIdx]}
             alt=""
-            className="absolute inset-0 h-full w-full object-cover transition-opacity duration-300"
-            style={{ opacity: i === previewIdx ? 1 : 0 }}
+            fill
+            sizes="120px"
+            className="object-cover"
           />
-        ))}
+        )}
       </motion.div>
     </section>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import DeferredBackgroundVideo from "@/components/layout/DeferredBackgroundVideo";
 
 export default function BrandManifesto() {
   return (
@@ -10,14 +11,10 @@ export default function BrandManifesto() {
       style={{ minHeight: "90dvh" }}
     >
       {/* Ambient background film */}
-      <video
-        className="absolute inset-0 h-full w-full object-cover"
+      <DeferredBackgroundVideo
         src="/assets/manifesto/brand-film.mp4"
-        poster="/assets/manifesto/brand-film-poster.jpg"
-        autoPlay
-        muted
-        loop
-        playsInline
+        poster="/assets/manifesto/brand-film-poster.webp"
+        className="absolute inset-0 h-full w-full object-cover"
         style={{ animation: "manifestoZoom 24s ease-in-out infinite alternate" }}
       />
 

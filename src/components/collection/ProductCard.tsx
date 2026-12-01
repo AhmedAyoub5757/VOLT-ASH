@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { getProductImageSrc, type Product } from "@/lib/data/products";
 import QuickAddButton from "@/components/product/QuickAddButton";
 
@@ -19,10 +20,12 @@ export default function ProductCard({ product }: { product: Product }) {
           aria-label={`View ${product.name}`}
           className="absolute inset-0 overflow-hidden rounded-[16px]"
         >
-          <img
+          <Image
             src={getProductImageSrc(product.image)}
             alt={product.name}
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            fill
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
           />
         </Link>
         {product.badge && (
