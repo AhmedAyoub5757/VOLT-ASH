@@ -8,9 +8,12 @@ import {
   useTransform,
 } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { PRODUCTS } from "@/lib/data/products";
+import QuickAddButton from "@/components/product/QuickAddButton";
 
 interface DropSlide {
   id: string;
+  productId: string;
   src: string;
   alt: string;
   piece: string;
@@ -23,6 +26,7 @@ interface DropSlide {
 const SLIDES: DropSlide[] = [
   {
     id: "01",
+    productId: "core-field-set",
     src: "/assets/seasonal-drop/voltage-field-1.jpg",
     alt: "Voltage Field — SS26 Look 01",
     piece: "Core Field Set",
@@ -33,6 +37,7 @@ const SLIDES: DropSlide[] = [
   },
   {
     id: "01A",
+    productId: "signal-shell",
     src: "/assets/seasonal-drop/voltage-field-1-1.jpg",
     alt: "Voltage Field — SS26 Look 01A",
     piece: "Signal Shell",
@@ -43,6 +48,7 @@ const SLIDES: DropSlide[] = [
   },
   {
     id: "01B",
+    productId: "ash-utility-pant",
     src: "/assets/seasonal-drop/voltage-field-1-2.jpg",
     alt: "Voltage Field — SS26 Look 01B",
     piece: "Ash Utility Pant",
@@ -53,6 +59,7 @@ const SLIDES: DropSlide[] = [
   },
   {
     id: "02",
+    productId: "drift-overshirt",
     src: "/assets/seasonal-drop/voltage-field-2.jpg",
     alt: "Voltage Field — SS26 Look 02",
     piece: "Drift Overshirt",
@@ -123,6 +130,9 @@ export default function SeasonalDrop() {
   const copyParallaxY = useTransform(scrollYProgress, [0, 1], [12, -12]);
 
   const currentSlide = SLIDES[activeIndex];
+  const currentProduct = PRODUCTS.find(
+    (product) => product.id === currentSlide.productId,
+  );
 
   return (
     <section
@@ -408,6 +418,32 @@ export default function SeasonalDrop() {
                 </span>
               </div>
             </div>
+
+            {currentProduct && (
+              <div className="flex items-center justify-between border-t border-[var(--color-ink)]/10 pt-4">
+                <div className="flex flex-col gap-1">
+                  <span
+                    className="text-[9px] uppercase tracking-[0.25em]"
+                    style={{
+                      fontFamily: "var(--font-ui)",
+                      color: "rgba(26,26,26,0.45)",
+                    }}
+                  >
+                    {currentProduct.name}
+                  </span>
+                  <span
+                    className="text-lg font-medium"
+                    style={{
+                      fontFamily: "var(--font-display)",
+                      color: "var(--color-ink)",
+                    }}
+                  >
+                    ${currentProduct.price}
+                  </span>
+                </div>
+                <QuickAddButton product={currentProduct} />
+              </div>
+            )}
           </motion.div>
         </motion.div>
 

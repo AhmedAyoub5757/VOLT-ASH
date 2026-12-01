@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import Link from "next/link";
 import { FEATURED_PRODUCTS } from "@/lib/data/featuredProducts";
+import { PRODUCTS } from "@/lib/data/products";
+import QuickAddButton from "@/components/product/QuickAddButton";
 
 const AUTO_ROTATE_MS = 5000;
 const RADIUS = 24;
@@ -29,6 +31,7 @@ export default function FeaturedProducts() {
   const rafRef = useRef<number>(0);
 
   const active = FEATURED_PRODUCTS[displayedIdx];
+  const activeProduct = PRODUCTS.find((product) => product.id === active.id);
 
   // Mouse move handler for gentle image tilt only
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLElement>) => {
@@ -196,39 +199,47 @@ export default function FeaturedProducts() {
         {/* ── CENTER (Equal 1/3 Width): Clean 4:5 Image with Vertical Wipe ── */}
         <div className="w-full flex items-center justify-center h-[62dvh] max-h-[580px]">
           <div
-            className="relative h-full w-auto aspect-[4/5] rounded-[18px] overflow-hidden transition-transform duration-700 ease-out"
+            className="relative h-full w-auto aspect-[4/5] rounded-[18px] transition-transform duration-700 ease-out"
             style={{
               transform: `perspective(1000px) rotateY(${tilt.x * 6}deg) rotateX(${-tilt.y * 6}deg)`,
               boxShadow: "0 35px 90px -25px rgba(0,0,0,0.85), 0 0 35px rgba(0,0,0,0.5)",
               border: "1px solid rgba(255,250,240,0.12)",
             }}
           >
-            {/* The Photograph — Clean, unobstructed */}
-            <img
-              src={`/assets/featured/${active.imageAsset}`}
-              alt={active.name}
-              className="h-full w-full object-cover select-none transition-transform duration-700 ease-out"
-              style={{
-                objectPosition: "center",
-                transform: `scale(${isWiping ? 1.04 : 1})`,
-              }}
-            />
+            <div className="absolute inset-0 overflow-hidden rounded-[18px]">
+              {/* The Photograph — Clean, unobstructed */}
+              <img
+                src={`/assets/featured/${active.imageAsset}`}
+                alt={active.name}
+                className="h-full w-full object-cover select-none transition-transform duration-700 ease-out"
+                style={{
+                  objectPosition: "center",
+                  transform: `scale(${isWiping ? 1.04 : 1})`,
+                }}
+              />
 
-            {/* Top / Bottom Vertical Shutter Wipe Curtain */}
-            <div
-              className="pointer-events-none absolute inset-0 z-30"
-              style={{
-                background: "#0c130f",
-                transform: isWiping
-                  ? wipeDirection === "down"
-                    ? "translateY(0%)"
-                    : "translateY(0%)"
-                  : wipeDirection === "down"
-                  ? "translateY(100%)"
-                  : "translateY(-100%)",
-                transition: "transform 0.45s cubic-bezier(0.77, 0, 0.175, 1)",
-              }}
-            />
+              {/* Top / Bottom Vertical Shutter Wipe Curtain */}
+              <div
+                className="pointer-events-none absolute inset-0 z-30"
+                style={{
+                  background: "#0c130f",
+                  transform: isWiping
+                    ? wipeDirection === "down"
+                      ? "translateY(0%)"
+                      : "translateY(0%)"
+                    : wipeDirection === "down"
+                      ? "translateY(100%)"
+                      : "translateY(-100%)",
+                  transition: "transform 0.45s cubic-bezier(0.77, 0, 0.175, 1)",
+                }}
+              />
+            </div>
+            {activeProduct && (
+              <QuickAddButton
+                product={activeProduct}
+                className="absolute bottom-4 right-4 z-40"
+              />
+            )}
           </div>
         </div>
 

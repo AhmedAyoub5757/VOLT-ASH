@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { CartItem, useCartStore } from "@/lib/store/cartStore";
-import { PRODUCTS } from "@/lib/data/products";
+import { getProductImageSrc, PRODUCTS } from "@/lib/data/products";
 
 export default function CartLineItem({ item }: { item: CartItem }) {
   const updateQty = useCartStore((s) => s.updateQty);
@@ -13,7 +13,7 @@ export default function CartLineItem({ item }: { item: CartItem }) {
   return (
     <div className="flex gap-6 border-b py-8" style={{ borderColor: "rgba(26,26,26,0.1)" }}>
       <Link href={`/product/${item.productId}`} className="relative shrink-0 overflow-hidden" style={{ width: 160, aspectRatio: "4 / 5", borderRadius: "14px" }}>
-        <img src={`/assets/products/${item.image}`} alt={item.name} className="absolute inset-0 h-full w-full object-cover" />
+        <img src={getProductImageSrc(item.image)} alt={item.name} className="absolute inset-0 h-full w-full object-cover" />
       </Link>
 
       <div className="flex flex-1 flex-col justify-between">

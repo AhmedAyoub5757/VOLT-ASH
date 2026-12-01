@@ -7,13 +7,10 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 const NAV_LINKS = [
   { label: "New Arrivals", href: "/collections/new" },
   { label: "Best Sellers", href: "/collections/best" },
-  { label: "Sale", href: "/collections/sale" },
-  { label: "About Us", href: "/about" },
-  { label: "Careers", href: "/careers" },
   { label: "Shipping & Returns", href: "/shipping" },
+  { label: "Contact", href: "/contact" },
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms & Conditions", href: "/terms" },
-  { label: "Contact", href: "/contact" },
 ];
 
 const SOCIAL_LINKS = [
@@ -97,9 +94,9 @@ export default function Footer() {
       </div>
 
       {/* 2. Main Crimson Footer Body */}
-      <div className="bg-[var(--color-red)] text-[#1a1a1a] pt-6 pb-8 px-6 md:px-12">
+      <div className="bg-[var(--color-red)] text-[var(--color-cream)] pt-6 pb-8 px-6 md:px-12">
         <div className="max-w-[1440px] mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 items-start md:items-end pb-14">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 items-start pb-14">
             {/* Left Column: Navigation with Lucide ArrowRight on Hover */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -113,7 +110,7 @@ export default function Footer() {
                   fontSize: "var(--fs-label)",
                   letterSpacing: "var(--tracking-label)",
                 }}
-                className="font-bold uppercase text-[#fffaf0]/85"
+                className="font-bold uppercase text-[#fffaf0]"
               >
                 Navigation
               </h4>
@@ -122,9 +119,9 @@ export default function Footer() {
                   <li key={link.href}>
                     <a
                       href={link.href}
-                      className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#1a1a1a] hover:text-[#fffaf0] transition-colors duration-200"
+                      className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-cream)] hover:text-white transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-cream)]"
                     >
-                      <ArrowRight className="w-3.5 h-3.5 -ml-4 opacity-0 -translate-x-1 group-hover:ml-0 group-hover:opacity-100 group-hover:translate-x-0 text-[#fffaf0] transition-all duration-200" />
+                      <ArrowRight className="w-3.5 h-3.5 -ml-4 opacity-0 -translate-x-1 group-hover:ml-0 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:ml-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 text-[#fffaf0] transition-all duration-200" />
                       <span className="relative">
                         {link.label}
                         <span className="block h-[1.5px] max-w-0 bg-[#fffaf0] transition-all duration-300 group-hover:max-w-full" />
@@ -135,25 +132,34 @@ export default function Footer() {
               </ul>
             </motion.div>
 
-            {/* Center Column: Editorial CTA (Cream bg, no hover) */}
+            {/* Center Column: Editorial CTA */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.1, ease: CINEMATIC_EASE }}
-              className="flex flex-col items-start md:items-center text-left md:text-center space-y-3.5"
+              className="flex flex-col items-start md:items-center text-left md:text-center space-y-4 md:min-h-[280px] md:justify-center"
             >
+              <span
+                style={{
+                  fontSize: "var(--fs-label)",
+                  letterSpacing: "var(--tracking-label)",
+                }}
+                className="font-bold uppercase text-[var(--color-cream)]"
+              >
+                One-to-one styling
+              </span>
               <h3
                 style={{
                   fontFamily: "var(--font-display)",
                   letterSpacing: "var(--tracking-display)",
                 }}
-                className="text-3xl md:text-4xl font-bold italic text-[#fffaf0] leading-none"
+                className="text-4xl md:text-5xl font-bold italic text-[#fffaf0] leading-[0.95]"
               >
-                Say Hi!
+                Let&apos;s find your edge.
               </h3>
-              <p className="text-xs sm:text-sm font-medium text-[#1a1a1a] max-w-xs">
-                Interested in private styling, runway lookbooks, or archive drops?
+              <p className="text-sm sm:text-base font-medium text-[var(--color-cream)] max-w-xs">
+                Talk to our studio about personal styling, runway lookbooks, and archive drops.
               </p>
               <a
                 href="/contact"
@@ -161,21 +167,30 @@ export default function Footer() {
                   fontSize: "var(--fs-label)",
                   letterSpacing: "var(--tracking-label)",
                 }}
-                className="inline-flex items-center gap-2 bg-[var(--color-cream)] text-[var(--color-ink)] px-7 py-3.5 rounded-full font-bold uppercase shadow-md"
+                className="group inline-flex items-center gap-2 bg-[var(--color-cream)] text-[var(--color-ink)] px-7 py-3.5 rounded-full font-bold uppercase shadow-md transition-all duration-300 hover:-translate-y-1 hover:bg-[var(--color-green)] hover:text-[var(--color-cream)] hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-cream)]"
               >
                 <span>Let&apos;s Chat!</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </motion.div>
 
-            {/* Right Column: Socials (Cream bg, no hover), Copyright & Badge */}
+            {/* Right Column: Socials, Copyright & Badge */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.2, ease: CINEMATIC_EASE }}
-              className="flex flex-col items-start md:items-end justify-end space-y-4"
+              className="flex flex-col items-start md:items-end space-y-4"
             >
+              <h4
+                style={{
+                  fontSize: "var(--fs-label)",
+                  letterSpacing: "var(--tracking-label)",
+                }}
+                className="font-bold uppercase text-[var(--color-cream)]"
+              >
+                Follow the studio
+              </h4>
               <div className="flex items-center gap-2.5">
                 {SOCIAL_LINKS.map(({ name, href, icon }) => (
                   <a
@@ -184,14 +199,14 @@ export default function Footer() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={name}
-                    className="w-11 h-11 rounded-full bg-[var(--color-cream)] text-[var(--color-ink)] flex items-center justify-center shadow-sm"
+                    className="w-11 h-11 rounded-full bg-[var(--color-cream)] text-[var(--color-ink)] flex items-center justify-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:bg-[var(--color-green)] hover:text-[var(--color-cream)] hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-cream)]"
                   >
                     {icon}
                   </a>
                 ))}
               </div>
 
-              <p className="text-lg sm:text-xl font-bold tracking-tight text-[#1a1a1a]">
+              <p className="text-lg sm:text-xl font-bold tracking-tight text-[var(--color-cream)]">
                 © {new Date().getFullYear()} Fashion House
               </p>
 
@@ -214,14 +229,13 @@ export default function Footer() {
                 letterSpacing: "var(--tracking-display)",
                 fontSize: "clamp(2.85rem, 11.4vw, 11.5rem)",
               }}
-              className="w-full flex justify-between items-baseline font-bold uppercase leading-[0.84] text-[#1a1a1a] select-none"
+              className="w-full flex justify-between items-baseline font-bold uppercase leading-[0.84] text-[#fffaf0] select-none"
             >
               {BRAND_LETTERS.map((char, idx) => (
                 <motion.span
                   key={idx}
                   whileHover={{
                     y: -10,
-                    color: "#fffaf0",
                     transition: { type: "spring", stiffness: 350, damping: 15 },
                   }}
                   className="inline-block cursor-default transition-colors duration-200"

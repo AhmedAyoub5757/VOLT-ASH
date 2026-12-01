@@ -12,6 +12,10 @@ export interface Product {
   createdAt: string;
 }
 
+export function getProductImageSrc(image: string): string {
+  return image.startsWith("/") ? image : `/assets/products/${image}`;
+}
+
 const SIZES = ["XS", "S", "M", "L", "XL"];
 
 export const PRODUCTS: Product[] = [
@@ -51,4 +55,27 @@ export const PRODUCTS: Product[] = [
   { id: "wild-field-top", name: "Wild Field Top", categorySlug: "boho-chic", price: 145, fit: "Relaxed", sizes: SIZES, outOfStockSizes: [], image: "boho-chic-product.jpg", badge: "Bestseller", createdAt: "2026-07-10" },
   { id: "fringed-kimono-jacket", name: "Fringed Kimono Jacket", categorySlug: "boho-chic", price: 210, fit: "Relaxed", sizes: SIZES, outOfStockSizes: ["XL"], image: "boho-chic-2.jpg", createdAt: "2026-07-10" },
   { id: "embroidered-maxi-dress", name: "Embroidered Maxi Dress", categorySlug: "boho-chic", price: 230, fit: "Relaxed", sizes: SIZES, outOfStockSizes: [], image: "boho-chic-3.jpg", badge: "New", createdAt: "2026-11-02" },
+
+  // ── CAMPAIGN EDITS ───────────────────────────────────────
+  { id: "after-hours-bomber", name: "After-Hours Bomber", categorySlug: "streetwear", price: 295, fit: "Oversized", sizes: SIZES, outOfStockSizes: [], image: "/images/assets/hero/streetwear.png", badge: "New", createdAt: "2026-11-25" },
+  { id: "street-protocol-campaign-edit", name: "Street Protocol Campaign Edit", categorySlug: "streetwear", price: 285, fit: "Oversized", sizes: SIZES, outOfStockSizes: [], image: "/images/assets/hero/streetwear.jpg", badge: "New", createdAt: "2026-11-25" },
+  { id: "soft-ground-studio-set", name: "Soft Ground Studio Set", categorySlug: "casual-wear", price: 235, fit: "Relaxed", sizes: SIZES, outOfStockSizes: [], image: "/images/assets/hero/casual-wear.jpg", badge: "New", createdAt: "2026-11-25" },
+  { id: "quiet-leverage-campaign-blazer", name: "Quiet Leverage Campaign Blazer", categorySlug: "smart-casual", price: 340, fit: "Tailored", sizes: SIZES, outOfStockSizes: [], image: "/images/assets/hero/smart-casual.jpg", badge: "New", createdAt: "2026-11-25" },
+  { id: "full-voltage-training-set", name: "Full Voltage Training Set", categorySlug: "activewear", price: 230, fit: "Fitted", sizes: SIZES, outOfStockSizes: [], image: "/images/assets/hero/activewear.jpg", badge: "New", createdAt: "2026-11-25" },
+  { id: "quiet-architecture-campaign-dress", name: "Quiet Architecture Campaign Dress", categorySlug: "modest-wear", price: 265, fit: "Relaxed", sizes: SIZES, outOfStockSizes: [], image: "/images/assets/hero/modest-wear.jpg", badge: "New", createdAt: "2026-11-25" },
+  { id: "wild-field-campaign-layer", name: "Wild Field Campaign Layer", categorySlug: "boho-chic", price: 210, fit: "Relaxed", sizes: SIZES, outOfStockSizes: [], image: "/images/assets/hero/boho-chic.jpg", badge: "New", createdAt: "2026-11-25" },
+
+  // ── LOOKBOOK SETS ────────────────────────────────────────
+  { id: "streetwear-lookbook-set", name: "Streetwear Lookbook Set", categorySlug: "streetwear", price: 465, fit: "Oversized", sizes: SIZES, outOfStockSizes: [], image: "/assets/lookbook/models/model-streetwear.png", badge: "New", createdAt: "2026-11-25" },
+  { id: "casual-wear-lookbook-set", name: "Casual Wear Lookbook Set", categorySlug: "casual-wear", price: 235, fit: "Relaxed", sizes: SIZES, outOfStockSizes: [], image: "/assets/lookbook/models/model-casual-wear.png", badge: "New", createdAt: "2026-11-25" },
+  { id: "smart-casual-lookbook-set", name: "Smart Casual Lookbook Set", categorySlug: "smart-casual", price: 560, fit: "Tailored", sizes: SIZES, outOfStockSizes: [], image: "/assets/lookbook/models/model-smart-casual.png", badge: "New", createdAt: "2026-11-25" },
+  { id: "activewear-lookbook-set", name: "Activewear Lookbook Set", categorySlug: "activewear", price: 230, fit: "Fitted", sizes: SIZES, outOfStockSizes: [], image: "/assets/lookbook/models/model-activewear.png", badge: "New", createdAt: "2026-11-25" },
+  { id: "modest-wear-lookbook-set", name: "Modest Wear Lookbook Set", categorySlug: "modest-wear", price: 460, fit: "Relaxed", sizes: SIZES, outOfStockSizes: [], image: "/assets/lookbook/models/model-modest-wear.png", badge: "New", createdAt: "2026-11-25" },
+  { id: "boho-chic-lookbook-set", name: "Boho-Chic Lookbook Set", categorySlug: "boho-chic", price: 355, fit: "Relaxed", sizes: SIZES, outOfStockSizes: [], image: "/assets/lookbook/models/model-boho-chic.png", badge: "New", createdAt: "2026-11-25" },
+
+  // ── VOLTAGE FIELD DROP ───────────────────────────────────
+  { id: "core-field-set", name: "Core Field Set", categorySlug: "streetwear", price: 220, fit: "Relaxed", sizes: SIZES, outOfStockSizes: [], image: "/assets/seasonal-drop/voltage-field-1.jpg", badge: "New", createdAt: "2026-11-25" },
+  { id: "signal-shell", name: "Signal Shell", categorySlug: "streetwear", price: 245, fit: "Oversized", sizes: SIZES, outOfStockSizes: [], image: "/assets/seasonal-drop/voltage-field-1-1.jpg", badge: "New", createdAt: "2026-11-25" },
+  { id: "ash-utility-pant", name: "Ash Utility Pant", categorySlug: "streetwear", price: 165, fit: "Relaxed", sizes: SIZES, outOfStockSizes: [], image: "/assets/seasonal-drop/voltage-field-1-2.jpg", badge: "New", createdAt: "2026-11-25" },
+  { id: "drift-overshirt", name: "Drift Overshirt", categorySlug: "casual-wear", price: 185, fit: "Relaxed", sizes: SIZES, outOfStockSizes: [], image: "/assets/seasonal-drop/voltage-field-2.jpg", badge: "New", createdAt: "2026-11-25" },
 ];

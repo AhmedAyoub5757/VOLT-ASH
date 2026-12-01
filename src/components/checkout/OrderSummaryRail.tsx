@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { CartItem } from "@/lib/store/cartStore";
+import { getProductImageSrc } from "@/lib/data/products";
 
 import FAQSection from "@/components/home/FAQs";
 
@@ -57,7 +58,7 @@ export default function OrderSummaryRail({ items, subtotal, total }: { items: Ca
             >
               {item.image ? (
                 <img
-                  src={`/assets/products/${item.image}`}
+                  src={getProductImageSrc(item.image)}
                   alt={item.name}
                   className="h-full w-full object-cover"
                 />

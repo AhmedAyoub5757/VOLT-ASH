@@ -4,7 +4,13 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ShoppingBag, Lock, ChevronDown } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ShoppingBag,
+  Lock,
+  ChevronDown,
+} from "lucide-react";
 import { useCartStore } from "@/lib/store/cartStore";
 import { CATEGORIES } from "@/lib/data/categories";
 
@@ -164,6 +170,7 @@ export default function Navbar() {
           onClick={() => setOpen((prev) => !prev)}
           className="navbar__shop-trigger"
           aria-expanded={open}
+          aria-controls="shop-menu"
         >
           <span>SHOP</span>
           <ChevronDown
@@ -222,6 +229,7 @@ export default function Navbar() {
         {open && (
           <motion.div
             key="shop-bento"
+            id="shop-menu"
             className="navbar__panel"
             onMouseEnter={handleEnter}
             role="region"
@@ -231,70 +239,136 @@ export default function Navbar() {
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
           >
-            <motion.div
-              className="navbar__bento"
-              initial="hidden"
-              animate="visible"
-              exit="hidden"
-              variants={{
-                hidden: {},
-                visible: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } },
-              }}
-            >
-              {BENTO.filter((item) => item.layout === "tall").map((item) => {
-                const category = categoryBySlug(item.slug);
-                return (
-                  <motion.div
-                    key={item.slug}
-                    variants={{
-                      hidden: { opacity: 0, y: 14 },
-                      visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } },
-                    }}
-                  >
+            <div className="navbar__panel-inner">
+              <div className="navbar__menu-intro">
+                <div className="navbar__menu-heading">
+                  <span className="navbar__menu-kicker">VOLT &amp; ASH / SHOP</span>
+                  <h2>Find your uniform.</h2>
+                  <p>
+                    Considered pieces for wherever the day takes you.
+                  </p>
+                </div>
+
+                <Link
+                  href="/collections/all"
+                  className="navbar__all-link"
+                  onClick={() => setOpen(false)}
+                >
+                  Shop all pieces
+                  <ArrowRight size={15} strokeWidth={1.7} />
+                </Link>
+
+                <nav className="navbar__category-grid" aria-label="Shop by category">
+                  {CATEGORIES.map((category, index) => (
                     <Link
-                      href={`/collections/${item.slug}`}
-                      className="navbar__card navbar__card--tall"
+                      key={category.slug}
+                      href={`/collections/${category.slug}`}
+                      className="navbar__category-link"
                       onClick={() => setOpen(false)}
                     >
-                      <img src={item.image} alt="" />
-                      <span className="navbar__card-shade" />
-                      <span className="navbar__card-copy">
-                        <span className="navbar__card-kicker">{category?.tagline}</span>
-                        <span className="navbar__card-title">{category?.name}</span>
+                      <span className="navbar__category-number">
+                        {String(index + 1).padStart(2, "0")}
                       </span>
+                      <span className="navbar__category-name">{category.name}</span>
+                      <ArrowUpRight
+                        className="navbar__category-arrow"
+                        size={15}
+                        strokeWidth={1.6}
+                      />
                     </Link>
-                  </motion.div>
-                );
-              })}
+                  ))}
+                </nav>
+              </div>
 
-              <div className="navbar__bento-stack">
-                {BENTO.filter((item) => item.layout === "wide").map((item) => {
+              <motion.div
+                className="navbar__bento"
+                initial="hidden"
+                animate="visible"
+                exit="hidden"
+                variants={{
+                  hidden: {},
+                  visible: {
+                    transition: { staggerChildren: 0.06, delayChildren: 0.05 },
+                  },
+                }}
+              >
+                {BENTO.filter((item) => item.layout === "tall").map((item) => {
                   const category = categoryBySlug(item.slug);
                   return (
                     <motion.div
                       key={item.slug}
                       variants={{
                         hidden: { opacity: 0, y: 14 },
-                        visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } },
+                        visible: {
+                          opacity: 1,
+                          y: 0,
+                          transition: {
+                            duration: 0.4,
+                            ease: [0.22, 1, 0.36, 1],
+                          },
+                        },
                       }}
                     >
                       <Link
                         href={`/collections/${item.slug}`}
-                        className="navbar__card navbar__card--wide"
+                        className="navbar__card navbar__card--tall"
                         onClick={() => setOpen(false)}
                       >
                         <img src={item.image} alt="" />
                         <span className="navbar__card-shade" />
                         <span className="navbar__card-copy">
-                          <span className="navbar__card-kicker">{category?.tagline}</span>
-                          <span className="navbar__card-title">{category?.name}</span>
+                          <span className="navbar__card-kicker">
+                            {category?.tagline}
+                          </span>
+                          <span className="navbar__card-title">
+                            {category?.name}
+                          </span>
                         </span>
                       </Link>
                     </motion.div>
                   );
                 })}
-              </div>
-            </motion.div>
+
+                <div className="navbar__bento-stack">
+                  {BENTO.filter((item) => item.layout === "wide").map((item) => {
+                    const category = categoryBySlug(item.slug);
+                    return (
+                      <motion.div
+                        key={item.slug}
+                        variants={{
+                          hidden: { opacity: 0, y: 14 },
+                          visible: {
+                            opacity: 1,
+                            y: 0,
+                            transition: {
+                              duration: 0.4,
+                              ease: [0.22, 1, 0.36, 1],
+                            },
+                          },
+                        }}
+                      >
+                        <Link
+                          href={`/collections/${item.slug}`}
+                          className="navbar__card navbar__card--wide"
+                          onClick={() => setOpen(false)}
+                        >
+                          <img src={item.image} alt="" />
+                          <span className="navbar__card-shade" />
+                          <span className="navbar__card-copy">
+                            <span className="navbar__card-kicker">
+                              {category?.tagline}
+                            </span>
+                            <span className="navbar__card-title">
+                              {category?.name}
+                            </span>
+                          </span>
+                        </Link>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

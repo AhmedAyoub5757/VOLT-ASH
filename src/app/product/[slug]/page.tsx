@@ -1,16 +1,76 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { PRODUCTS } from "@/lib/data/products";
+import { ChevronDown, Check, ShoppingCart } from "lucide-react";
+import { getProductImageSrc, PRODUCTS } from "@/lib/data/products";
 import { getReviewsForProduct } from "@/lib/data/reviews";
 import { useCartStore } from "@/lib/store/cartStore";
 import ProductGallery from "@/components/product/ProductGallery";
 import SizeGuideModal from "@/components/product/SizeGuideModal";
-import Accordion from "@/components/product/Accordion";
 import ReviewsSection from "@/components/product/ReviewsSection";
 import ImageTunnel from "@/components/product/ImageTunnel";
+import FAQSection from "@/components/home/FAQs";
+
+function EditorialAccordion({
+  title,
+  defaultOpen = false,
+  children,
+}: {
+  title: string;
+  defaultOpen?: boolean;
+  children: React.ReactNode;
+}) {
+  const [open, setOpen] = useState(defaultOpen);
+
+  return (
+    <div className="border-t border-[var(--color-ink)]/12 last:border-b">
+      <button
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        aria-expanded={open}
+        className="group flex w-full items-center justify-between py-4 text-left transition-colors"
+      >
+        <span
+          className="text-lg transition-colors group-hover:text-[var(--color-red)]"
+          style={{
+            fontFamily: "var(--font-display)",
+            color: "var(--color-ink)",
+          }}
+        >
+          {title}
+        </span>
+        <ChevronDown
+          size={16}
+          className={`text-[var(--color-ink)]/60 transition-transform duration-300 ${
+            open ? "rotate-180 text-[var(--color-red)]" : ""
+          }`}
+          style={{ transitionTimingFunction: "var(--ease-cinematic)" }}
+        />
+      </button>
+
+      <div
+        className={`grid transition-all duration-300 ${
+          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
+        style={{ transitionTimingFunction: "var(--ease-cinematic)" }}
+      >
+        <div className="overflow-hidden">
+          <div
+            className="pb-5 text-sm leading-relaxed"
+            style={{
+              fontFamily: "var(--font-ui)",
+              color: "var(--color-ink-soft)",
+            }}
+          >
+            {children}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function ProductPage() {
   const params = useParams<{ slug: string }>();
@@ -26,23 +86,69 @@ export default function ProductPage() {
     [product],
   );
 
+  useEffect(() => {
+    setSelectedSize(null);
+    setAdded(false);
+  }, [params.slug]);
+
   if (!product) {
     return (
       <main
+        className="flex min-h-[85dvh] flex-col items-center justify-center px-6 text-center"
         style={{
-          minHeight: "100dvh",
-          paddingTop: "15dvh",
-          textAlign: "center",
+          paddingTop: "12dvh",
+          background: "var(--color-cream)",
+          color: "var(--color-ink)",
         }}
       >
-        <h1 style={{ fontFamily: "var(--font-display)", fontSize: "2rem" }}>
-          Product not found
+        <span
+          className="mb-3 rounded-full px-3.5 py-1 text-[11px] font-medium uppercase"
+          style={{
+            fontFamily: "var(--font-ui)",
+            letterSpacing: "var(--tracking-label)",
+            background: "rgba(255, 147, 164, 0.28)",
+            color: "var(--color-ink)",
+          }}
+        >
+          Archive 404
+        </span>
+        <h1
+          className="text-4xl md:text-5xl"
+          style={{
+            fontFamily: "var(--font-display)",
+            letterSpacing: "var(--tracking-display)",
+          }}
+        >
+          Piece not found
         </h1>
+        <p
+          className="mt-3 max-w-md text-sm"
+          style={{
+            fontFamily: "var(--font-ui)",
+            color: "var(--color-ink-soft)",
+          }}
+        >
+          This garment may have left the current drop or moved to another edit.
+        </p>
+        <Link
+          href="/"
+          className="mt-7 rounded-full px-7 py-3 text-xs font-medium uppercase transition-transform hover:scale-[1.02] active:scale-[0.98]"
+          style={{
+            fontFamily: "var(--font-ui)",
+            letterSpacing: "var(--tracking-label)",
+            background: "var(--color-green)",
+            color: "var(--color-cream)",
+          }}
+        >
+          Return to Studio
+        </Link>
       </main>
     );
   }
 
-  const images = [`/assets/products/${product.image}`]; // single image for now, gallery supports more later
+  const imageSrc = getProductImageSrc(product.image);
+  const images = [imageSrc];
+  const formattedCategory = product.categorySlug.replace(/-/g, " ");
 
   const handleAddToCart = () => {
     if (!selectedSize) return;
@@ -51,179 +157,240 @@ export default function ProductPage() {
       name: product.name,
       price: product.price,
       size: selectedSize,
-      image: product.image,
+      image: imageSrc,
     });
     setAdded(true);
     setTimeout(() => setAdded(false), 1600);
   };
 
   return (
-    <main style={{ paddingTop: "12dvh", background: "var(--color-cream)" }}>
-      {/* Hero Section */}
+    <main
+      className="min-h-screen"
+      style={{
+        paddingTop: "10dvh",
+        background: "var(--color-cream)",
+        color: "var(--color-ink)",
+      }}
+    >
+      {/* Editorial Breadcrumb Strip */}
       <nav
-        className="w-full py-2 bg-gray-900 text-white"
+        aria-label="Breadcrumb"
+        className="border-b border-[var(--color-ink)]/10"
         style={{ fontFamily: "var(--font-ui)" }}
       >
-        <ul className="mx-auto flex max-w-[1200px] list-none gap-2 text-sm">
+        <ol className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-2.5 px-6 py-3.5 text-xs md:px-12">
           <li>
-            <Link href="/" className="underline">
+            <Link
+              href="/"
+              className="text-[var(--color-ink)]/60 transition-colors hover:text-[var(--color-ink)]"
+            >
               Home
             </Link>
           </li>
-          <li>/</li>
+          <li aria-hidden="true" className="text-[var(--color-ink)]/30">
+            /
+          </li>
           <li>
             <Link
               href={`/collections/${product.categorySlug}`}
-              className="underline"
+              className="capitalize text-[var(--color-ink)]/60 transition-colors hover:text-[var(--color-green)]"
             >
-              {product.categorySlug.replace(/-/g, " ")}
+              {formattedCategory}
             </Link>
           </li>
-          <li>/</li>
-          <li>{product.name}</li>
-        </ul>
+          <li aria-hidden="true" className="text-[var(--color-ink)]/30">
+            /
+          </li>
+          <li
+            aria-current="page"
+            className="truncate font-medium"
+            style={{ color: "var(--color-ink)" }}
+          >
+            {product.name}
+          </li>
+        </ol>
       </nav>
-      <section
-        className="w-full mb-8 text-center py-12 bg-gray-900 text-white"
-        style={{ fontFamily: "var(--font-display)" }}
-      >
-        <h1 className="text-3xl font-bold mb-2">{product.name}</h1>
-        <p className="text-xl">{`$${product.price}`}</p>
-      </section>
-      <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-12 px-[6dvh] md:grid-cols-2">
-        <ProductGallery images={images} name={product.name} />
 
-        <div className="flex flex-col gap-6">
-          <div>
-            <span
-              className="text-[11px] font-medium uppercase tracking-[0.3em]"
-              style={{
-                fontFamily: "var(--font-ui)",
-                color: "var(--color-green)",
-              }}
-            >
-              {product.categorySlug.replace("-", " ")}
-            </span>
-            <h1
-              className="mt-2 text-[2.2rem]"
-              style={{
-                fontFamily: "var(--font-display)",
-                color: "var(--color-ink)",
-              }}
-            >
-              {product.name}
-            </h1>
-            <span
-              className="mt-1 block text-[1.2rem]"
-              style={{
-                fontFamily: "var(--font-display)",
-                color: "var(--color-ink)",
-              }}
-            >
-              ${product.price}
-            </span>
-          </div>
+      {/* Main Split Lookbook Layout */}
+      <section className="mx-auto grid max-w-[1280px] grid-cols-1 gap-10 px-6 pt-8 pb-16 md:px-12 lg:grid-cols-12 lg:gap-14 lg:pt-12">
+        {/* Left: Gallery */}
+        <div className="lg:col-span-7">
+          <ProductGallery images={images} name={product.name} />
+        </div>
 
-          {product.badge === "Low Stock" && product.stockCount && (
-            <span
-              className="text-[13px] font-medium"
-              style={{ fontFamily: "var(--font-ui)", color: "#b8862b" }}
-            >
-              Only {product.stockCount} left in stock
-            </span>
-          )}
-
-          {/* Size selector */}
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between">
-              <span
-                className="text-[11px] font-medium uppercase tracking-[0.2em]"
+        {/* Right: Sticky Merchandising Panel */}
+        <div className="flex flex-col justify-between lg:col-span-5">
+          <div className="flex flex-col gap-7 lg:sticky lg:top-24">
+            {/* Eyebrow, Title & Price */}
+            <div className="border-b border-[var(--color-ink)]/12 pb-6">
+              <h1
+                className="leading-[1.02]"
                 style={{
-                  fontFamily: "var(--font-ui)",
-                  color: "rgba(26,26,26,0.5)",
+                  fontFamily: "var(--font-display)",
+                  fontSize: "clamp(2.35rem, 4.2vw, 3.6rem)",
+                  letterSpacing: "var(--tracking-display)",
+                  color: "var(--color-ink)",
                 }}
               >
-                Size
-              </span>
-              <button
-                onClick={() => setSizeGuideOpen(true)}
-                className="text-[11px] underline"
-                style={{
-                  fontFamily: "var(--font-ui)",
-                  color: "var(--color-red)",
-                }}
-              >
-                Size Guide
-              </button>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {product.sizes.map((size) => {
-                const outOfStock = product.outOfStockSizes.includes(size);
-                const active = selectedSize === size;
-                return (
-                  <button
-                    key={size}
-                    disabled={outOfStock}
-                    onClick={() => setSelectedSize(size)}
-                    className="rounded-full border px-4 py-2 text-[12px]"
+                {product.name}
+              </h1>
+
+              <div className="mt-4 flex items-baseline justify-between">
+                <p
+                  className="text-2xl tracking-tight"
+                  style={{
+                    fontFamily: "var(--font-display)",
+                    color: "var(--color-ink)",
+                  }}
+                >
+                  ${product.price}
+                </p>
+
+                {product.badge === "Low Stock" && product.stockCount && (
+                  <span
+                    className="text-xs font-medium"
                     style={{
                       fontFamily: "var(--font-ui)",
-                      borderColor: active
-                        ? "var(--color-red)"
-                        : "rgba(26,26,26,0.2)",
-                      background: active ? "var(--color-red)" : "transparent",
-                      color: outOfStock
-                        ? "rgba(26,26,26,0.25)"
-                        : active
-                          ? "var(--color-cream)"
-                          : "var(--color-ink)",
-                      textDecoration: outOfStock ? "line-through" : "none",
-                      cursor: outOfStock ? "not-allowed" : "pointer",
+                      color: "var(--color-red)",
                     }}
                   >
-                    {size}
-                  </button>
-                );
-              })}
+                    Only {product.stockCount} remaining
+                  </span>
+                )}
+              </div>
+            </div>
+
+            {/* Size Selector */}
+            <div className="flex flex-col gap-3">
+              <div className="flex items-center justify-between">
+                <span
+                  className="text-xs font-medium uppercase"
+                  style={{
+                    fontFamily: "var(--font-ui)",
+                    letterSpacing: "var(--tracking-label)",
+                    color: "var(--color-ink-soft)",
+                  }}
+                >
+                  {selectedSize ? `Size — ${selectedSize}` : "Select Size"}
+                </span>
+
+                <button
+                  type="button"
+                  onClick={() => setSizeGuideOpen(true)}
+                  className="rounded-full px-3 py-1 text-xs font-medium transition-colors"
+                  style={{
+                    fontFamily: "var(--font-ui)",
+                    background: "rgba(255, 147, 164, 0.22)",
+                    color: "var(--color-ink)",
+                  }}
+                >
+                  Size Guide
+                </button>
+              </div>
+
+              <div className="flex flex-wrap gap-2.5">
+                {product.sizes.map((size) => {
+                  const outOfStock = product.outOfStockSizes.includes(size);
+                  const active = selectedSize === size;
+
+                  return (
+                    <button
+                      key={size}
+                      type="button"
+                      disabled={outOfStock}
+                      onClick={() => setSelectedSize(size)}
+                      aria-pressed={active}
+                      className="min-w-[3.25rem] rounded-full border px-4 py-2.5 text-xs font-medium uppercase tracking-[0.12em] transition-all duration-200"
+                      style={{
+                        fontFamily: "var(--font-ui)",
+                        borderColor: outOfStock
+                          ? "rgba(26, 26, 26, 0.1)"
+                          : active
+                            ? "var(--color-red)"
+                            : "rgba(26, 26, 26, 0.22)",
+                        background: outOfStock
+                          ? "transparent"
+                          : active
+                            ? "var(--color-red)"
+                            : "rgba(255, 255, 255, 0.35)",
+                        color: outOfStock
+                          ? "rgba(26, 26, 26, 0.28)"
+                          : active
+                            ? "var(--color-cream)"
+                            : "var(--color-ink)",
+                        textDecoration: outOfStock ? "line-through" : "none",
+                        cursor: outOfStock ? "not-allowed" : "pointer",
+                      }}
+                    >
+                      {size}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Primary Add to Cart CTA */}
+            <div className="flex flex-col gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={handleAddToCart}
+                disabled={!selectedSize}
+                className="flex w-full items-center justify-center gap-2 rounded-full py-4 text-xs font-medium uppercase transition-all duration-300"
+                style={{
+                  fontFamily: "var(--font-ui)",
+                  letterSpacing: "0.2em",
+                  background: !selectedSize
+                    ? "rgba(26, 26, 26, 0.14)"
+                    : added
+                      ? "var(--color-green)"
+                      : "var(--color-red)",
+                  color: !selectedSize
+                    ? "rgba(26, 26, 26, 0.45)"
+                    : "var(--color-cream)",
+                  cursor: !selectedSize ? "not-allowed" : "pointer",
+                  transitionTimingFunction: "var(--ease-cinematic)",
+                }}
+              >
+                {added ? (
+                  <>
+                    <Check size={15} />
+                    Added to Bag
+                  </>
+                ) : (
+                  <>
+                    <ShoppingCart size={15} />
+                    {selectedSize ? `Add to Bag — $${product.price}` : "Select a Size to Add"}
+                  </>
+                )}
+              </button>
+
+              <p
+                className="text-center text-[11px]"
+                style={{
+                  fontFamily: "var(--font-ui)",
+                  color: "var(--color-ink-soft)",
+                }}
+              >
+                Complimentary 30-day returns &amp; tracked dispatch
+              </p>
+            </div>
+
+            {/* Editorial Accordions */}
+            <div className="pt-2">
+              <EditorialAccordion title="Fabric & Care" defaultOpen>
+                Constructed from premium technical and natural-fiber blends
+                selected for durability and drape. Machine wash cold with like
+                colors, do not bleach, tumble dry low, cool iron if needed.
+              </EditorialAccordion>
+              <EditorialAccordion title="Delivery & Returns">
+                Standard delivery in 3–5 business days. Free returns within 30
+                days of delivery, unworn with tags attached.
+              </EditorialAccordion>
             </div>
           </div>
-
-          <button
-            onClick={handleAddToCart}
-            disabled={!selectedSize}
-            className="rounded-full py-4 text-[13px] font-medium uppercase tracking-[0.25em]"
-            style={{
-              fontFamily: "var(--font-ui)",
-              background: !selectedSize
-                ? "rgba(26,26,26,0.15)"
-                : added
-                  ? "var(--color-green)"
-                  : "var(--color-red)",
-              color: "var(--color-cream)",
-              cursor: !selectedSize ? "not-allowed" : "pointer",
-              transition: "background 0.3s",
-            }}
-          >
-            {added
-              ? "✓ Added to Cart"
-              : selectedSize
-                ? "Add to Cart"
-                : "Select a Size"}
-          </button>
-
-          <div className="mt-2 flex flex-col">
-            <Accordion title="Fabric & Care">
-              Constructed from premium technical and natural-fiber blends
-              selected for durability and drape. Machine wash cold with like
-              colors, do not bleach, tumble dry low, cool iron if needed.
-            </Accordion>
-            <Accordion title="Delivery & Returns">
-              Standard delivery in 3–5 business days. Free returns within 30
-              days of delivery, unworn with tags attached.
-            </Accordion>
-          </div>
         </div>
-      </div>
+      </section>
+
       <section className="my-16 w-full md:my-24">
         {/* Aligned Editorial Header */}
         <div className="mx-auto mb-6 flex w-full max-w-[1200px] items-end justify-between px-6 md:mb-8 md:px-12">
@@ -243,12 +410,14 @@ export default function ProductPage() {
         {/* Full-Bleed Canvas */}
         <ImageTunnel />
       </section>
+
       <ReviewsSection reviews={reviews} />
 
       <SizeGuideModal
         open={sizeGuideOpen}
         onClose={() => setSizeGuideOpen(false)}
       />
+      <FAQSection />
     </main>
   );
 }

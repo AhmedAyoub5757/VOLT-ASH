@@ -337,7 +337,7 @@ export default function FaqSection() {
               fontSize: "var(--fs-label)",
               letterSpacing: "var(--tracking-label)",
             }}
-            className="group inline-flex items-center gap-2.5 bg-[var(--color-cream)] text-[var(--color-cream)] hover:bg-[var(--color-red)] px-8 py-4 rounded-tl-2xl rounded-br-2xl rounded-tr-sm rounded-bl-sm font-bold uppercase shadow-[5px_5px_0px_0px_var(--color-pink)] transition-colors duration-300"
+            className="group inline-flex items-center gap-2.5 bg-[var(--color-cream)] text-[var(--color-ink)] hover:bg-[var(--color-red)] hover:text-[var(--color-cream)] px-8 py-4 rounded-tl-2xl rounded-br-2xl rounded-tr-sm rounded-bl-sm font-bold uppercase shadow-[5px_5px_0px_0px_var(--color-pink)] transition-colors duration-300"
           >
             <span>Message a Stylist Directly</span>
             <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

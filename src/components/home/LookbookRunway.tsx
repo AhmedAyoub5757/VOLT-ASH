@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import Link from "next/link";
-import { Heart, Plus, MousePointer, ArrowRight } from "lucide-react";
+import { MousePointer, ArrowRight } from "lucide-react";
 import { LOOKS } from "@/lib/data/lookbook";
 
 const N = LOOKS.length;
@@ -23,8 +23,6 @@ export default function LookbookRunway() {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const ringRef = useRef<HTMLDivElement | null>(null);
   const modelRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const cartCountRef = useRef<HTMLSpanElement | null>(null);
-
   const [activeIdx, setActiveIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
 
@@ -215,17 +213,6 @@ export default function LookbookRunway() {
   }, []);
 
   const currentLook = LOOKS[activeIdx] || LOOKS[0];
-
-  const toggleFav = (e: React.MouseEvent<HTMLButtonElement>) => {
-    const btn = e.currentTarget;
-    btn.setAttribute("aria-pressed", btn.getAttribute("aria-pressed") !== "true" ? "true" : "false");
-  };
-
-  const addToCart = () => {
-    if (cartCountRef.current) {
-      cartCountRef.current.textContent = String(Number(cartCountRef.current.textContent) + 1);
-    }
-  };
 
   return (
     <section
@@ -444,25 +431,6 @@ export default function LookbookRunway() {
               }}
               className="max-md:!border-b-0 max-md:!border-r max-md:!p-4"
             >
-              {/* Top Row: Favorite button */}
-              <div style={{ display: "flex", justifyContent: "flex-end" }}>
-                <button
-                  type="button"
-                  aria-pressed="false"
-                  aria-label={`Save ${item.name}`}
-                  onClick={toggleFav}
-                  style={{
-                    color: "var(--color-ink)",
-                    background: "none",
-                    border: "none",
-                    cursor: "pointer",
-                    padding: 4,
-                  }}
-                >
-                  <Heart size={18} strokeWidth={1.5} />
-                </button>
-              </div>
-
               {/* Product Image Stage */}
               <div
                 style={{
@@ -487,11 +455,11 @@ export default function LookbookRunway() {
                 />
               </div>
 
-              {/* Bottom Row: Name, Price, Add to Cart */}
+              {/* Bottom Row: Name and Price */}
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "1fr auto",
+                  gridTemplateColumns: "1fr",
                   alignItems: "end",
                   gap: "6px",
                   paddingTop: 12,
@@ -524,38 +492,11 @@ export default function LookbookRunway() {
                     {item.price}
                   </span>
                 </div>
-
-                <button
-                  type="button"
-                  aria-label={`Add ${item.name} to cart`}
-                  onClick={addToCart}
-                  style={{
-                    width: 34,
-                    height: 34,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    color: "var(--color-cream)",
-                    background: "var(--color-ink)",
-                    border: "none",
-                    borderRadius: "50%",
-                    cursor: "pointer",
-                    transition: "transform 0.2s ease, background-color 0.2s ease",
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "var(--color-red)")}
-                  onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "var(--color-ink)")}
-                >
-                  <Plus size={16} strokeWidth={2} />
-                </button>
               </div>
             </article>
           ))}
         </aside>
       </div>
-
-      <span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden" }}>
-        Cart items added: <span ref={cartCountRef}>0</span>
-      </span>
     </section>
   );
 }
