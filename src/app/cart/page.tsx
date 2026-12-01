@@ -90,7 +90,7 @@ export default function CartPage() {
               </div>
               <Link
                 href="/checkout"
-                className="rounded-full py-4 text-center text-[13px] font-medium uppercase tracking-[0.25em]"
+                className="motion-cta rounded-full py-4 text-center text-[13px] font-medium uppercase tracking-[0.25em]"
                 style={{
                   fontFamily: "var(--font-ui)",
                   background: "var(--color-red)",

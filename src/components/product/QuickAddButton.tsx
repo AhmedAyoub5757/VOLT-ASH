@@ -53,6 +53,7 @@ export default function QuickAddButton({
         type="button"
         onClick={handleClick}
         disabled={!availableSizes.length}
+        data-added={addedSize ? "true" : undefined}
         aria-label={
           addedSize
             ? `Added ${product.name}, size ${addedSize}, to cart`
@@ -63,7 +64,7 @@ export default function QuickAddButton({
               : `Add ${product.name} to cart`
         }
         aria-expanded={requiresSizeSelection ? sizePickerOpen : undefined}
-        className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-cream)]/70 bg-[var(--color-red)] text-[var(--color-cream)] shadow-md transition-colors hover:bg-[var(--color-green)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-ink)] disabled:cursor-not-allowed disabled:opacity-40"
+        className="motion-cart-button flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-cream)]/70 bg-[var(--color-red)] text-[var(--color-cream)] shadow-md transition-colors hover:bg-[var(--color-green)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-ink)] disabled:cursor-not-allowed disabled:opacity-40"
       >
         {addedSize ? <Check size={18} /> : <ShoppingCart size={18} />}
       </button>

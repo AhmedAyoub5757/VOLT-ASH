@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 
 export default function EmptyCart() {
   return (
-    <div className="relative flex min-h-[70dvh] w-full items-center justify-center overflow-hidden" style={{ borderRadius: "24px" }}>
+    <div data-navbar-theme="dark" className="relative flex min-h-[70dvh] w-full items-center justify-center overflow-hidden" style={{ borderRadius: "24px" }}>
       <img src="/assets/cta/cta-banner.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0" style={{ background: "linear-gradient(0deg, rgba(20,24,18,0.75), rgba(20,24,18,0.55))" }} />
       <motion.div

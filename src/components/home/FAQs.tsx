@@ -70,6 +70,7 @@ export default function FaqSection() {
     <section
       ref={sectionRef}
       id="faq"
+      data-aos-ignore
       style={{ fontFamily: "var(--font-ui)" }}
       className="relative w-full overflow-hidden bg-[var(--color-cream)] text-[var(--color-ink)] py-24 md:py-32 px-6 md:px-12 border-t border-[var(--color-ink)]/15"
     >
@@ -156,11 +157,15 @@ export default function FaqSection() {
                 layout
                 initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
+                viewport={{ once: true, margin: "-40px", amount: 0.1 }}
                 transition={{
-                  layout: { duration: 0.45, ease: CINEMATIC_EASE },
+                  layout: { duration: 0.5, ease: CINEMATIC_EASE },
                   opacity: { duration: 0.65, delay: index * 0.07 },
-                  y: { duration: 0.7, delay: index * 0.07, ease: CINEMATIC_EASE },
+                  y: {
+                    duration: 0.7,
+                    delay: index * 0.07,
+                    ease: CINEMATIC_EASE,
+                  },
                 }}
                 className="flex flex-col gap-4"
               >

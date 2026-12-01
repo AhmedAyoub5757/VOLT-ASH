@@ -45,8 +45,11 @@ export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [visible, setVisible] = useState(true);
-  const [onLight, setOnLight] = useState(false);
+  const [onLight, setOnLight] = useState(
+    () => pathname !== "/" && !pathname.startsWith("/collections"),
+  );
 
+  const headerRef = useRef<HTMLElement | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const idleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastY = useRef(0);
@@ -68,6 +71,19 @@ export default function Navbar() {
   }, []);
 
   const surfaceIsLight = useCallback((y: number) => {
+    const headerHeight = headerRef.current?.getBoundingClientRect().height ?? 72;
+    const scanY = Math.min(headerHeight / 2, window.innerHeight - 1);
+    const themedSurface = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-navbar-theme]"),
+    ).find((element) => {
+      const bounds = element.getBoundingClientRect();
+      return bounds.top <= scanY && bounds.bottom > scanY;
+    });
+
+    if (themedSurface) {
+      return themedSurface.dataset.navbarTheme === "light";
+    }
+
     const hero =
       (pathname === "/" && y < window.innerHeight * 0.82) ||
       (pathname.startsWith("/collections") && y < window.innerHeight * 0.42);
@@ -148,6 +164,7 @@ export default function Navbar() {
 
   return (
     <header
+      ref={headerRef}
       onMouseEnter={() => {
         clearIdle();
         hovering.current = true;
@@ -158,7 +175,7 @@ export default function Navbar() {
         "navbar",
         visible || open ? "navbar--visible" : "navbar--hidden",
         open ? "navbar--open" : "",
-        onLight && !open ? "navbar--light" : "",
+        !open ? (onLight ? "navbar--light" : "navbar--over-dark") : "",
       ]
         .filter(Boolean)
         .join(" ")}

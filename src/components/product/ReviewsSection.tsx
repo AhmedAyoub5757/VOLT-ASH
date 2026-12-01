@@ -41,6 +41,7 @@ export default function ReviewsSection({ reviews }: { reviews: Review[] }) {
   return (
     <section
       aria-label="Customer Reviews"
+      data-navbar-theme="dark"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       className="relative w-full overflow-hidden border-t border-[var(--color-cream)]/15"

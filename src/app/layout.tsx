@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
+import "aos/dist/aos.css";
 import SmoothScrollProvider from "@/components/layout/SmoothScrollProvider";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import "@/lib/animations/gsapUtils";
 import Preloader from "@/components/layout/Preloader";
+import AOSProvider from "@/components/layout/AOSProvider";
 
 
 const spaceGrotesk = Space_Grotesk({
@@ -39,6 +41,7 @@ export default function RootLayout({
         <Preloader />
         <SmoothScrollProvider>
           <Navbar />
+          <AOSProvider />
           {children}
           <Footer />
         </SmoothScrollProvider>

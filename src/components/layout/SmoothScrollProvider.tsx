@@ -1,23 +1,15 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {
-  syncLenisWithScrollTrigger,
-  initGsap,
-} from "@/lib/animations/gsapUtils";
-
-gsap.registerPlugin(ScrollTrigger);
+import { syncLenisWithScrollTrigger, initGsap } from "@/lib/animations/gsapUtils";
 
 export default function SmoothScrollProvider({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const lenisRef = useRef<Lenis | null>(null);
-
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.2,
@@ -25,19 +17,12 @@ export default function SmoothScrollProvider({
       smoothWheel: true,
     });
     initGsap();
-    syncLenisWithScrollTrigger(lenis);
-    lenisRef.current = lenis;
-    
-    lenis.on("scroll", ScrollTrigger.update);
-    
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
+    const unsyncLenis = syncLenisWithScrollTrigger(lenis);
     gsap.ticker.lagSmoothing(0);
-    
+
     return () => {
+      unsyncLenis();
       lenis.destroy();
-      gsap.ticker.remove((time) => lenis.raf(time * 1000));
     };
   }, []);
 

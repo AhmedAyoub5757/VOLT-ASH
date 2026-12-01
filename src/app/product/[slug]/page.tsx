@@ -335,7 +335,8 @@ export default function ProductPage() {
                 type="button"
                 onClick={handleAddToCart}
                 disabled={!selectedSize}
-                className="flex w-full items-center justify-center gap-2 rounded-full py-4 text-xs font-medium uppercase transition-all duration-300"
+                className="motion-cart-button flex w-full items-center justify-center gap-2 rounded-full py-4 text-xs font-medium uppercase transition-all duration-300"
+                data-added={added ? "true" : undefined}
                 style={{
                   fontFamily: "var(--font-ui)",
                   letterSpacing: "0.2em",

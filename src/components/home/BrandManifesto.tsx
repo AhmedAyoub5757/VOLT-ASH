@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 export default function BrandManifesto() {
   return (
     <section
+      data-navbar-theme="dark"
       className="relative w-full overflow-hidden flex items-center justify-center"
       style={{ minHeight: "90dvh" }}
     >

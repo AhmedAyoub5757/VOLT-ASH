@@ -474,6 +474,8 @@ export default function Hero() {
   return (
     <section
       ref={sectionRef}
+      data-aos-ignore
+      data-navbar-theme="light"
       className="relative h-[100dvh] w-full overflow-hidden select-none [--hero-pad-x:7.5dvh] max-sm:[--hero-pad-x:2dvh]"
       style={{ background: "var(--color-cream)", cursor: "none" }}
     >

@@ -407,6 +407,7 @@ export default function CategoryRing() {
   return (
     <section
       ref={rootRef}
+      data-navbar-theme="dark"
       className="vis-root relative h-screen w-full select-none overflow-hidden"
       style={{
         background: "var(--vis-stage, #14211a)",

@@ -16,7 +16,7 @@ export default function CollectionHero({ slug }: { slug: string }) {
   const image = isAll ? ALL_HERO.image : `/images/assets/hero/${slug}.jpg`;
 
   return (
-    <section className="relative w-full overflow-hidden" style={{ height: "56dvh" }}>
+    <section data-navbar-theme="dark" className="relative w-full overflow-hidden" style={{ height: "56dvh" }}>
       <img
         src={image}
         alt={name}

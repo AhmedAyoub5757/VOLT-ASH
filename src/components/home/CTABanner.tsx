@@ -44,6 +44,7 @@ export default function CTABanner() {
 
   return (
     <section
+      data-navbar-theme="dark"
       className="relative w-full overflow-hidden flex items-center justify-center"
       style={{ minHeight: "78dvh" }}
       onMouseMove={handleMouseMove}
@@ -102,7 +103,7 @@ export default function CTABanner() {
           href="/collections/all"
           onMouseEnter={startCycling}
           onMouseLeave={stopCycling}
-          className="group relative mt-4 inline-flex items-center gap-4 overflow-hidden rounded-full px-10 py-4 text-[12px] font-medium uppercase tracking-[0.32em] transition-transform duration-300 hover:scale-[1.04]"
+          className="motion-cta group relative mt-4 inline-flex items-center gap-4 overflow-hidden rounded-full px-10 py-4 text-[12px] font-medium uppercase tracking-[0.32em] transition-transform duration-300 hover:scale-[1.04]"
           style={{ fontFamily: "var(--font-ui)", background: "var(--color-red)", color: "var(--color-cream)" }}
         >
           <span>Shop All Collections</span>

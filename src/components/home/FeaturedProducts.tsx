@@ -101,6 +101,7 @@ export default function FeaturedProducts() {
   return (
     <section
       ref={sectionRef}
+      data-navbar-theme="dark"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className="relative min-h-[100dvh] w-full overflow-hidden select-none flex flex-col justify-between"
