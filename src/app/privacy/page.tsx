@@ -111,7 +111,7 @@ const POLICY_CLAUSES: PolicyClause[] = [
         </p>
         <a
           href="mailto:privacy@voltandash.com"
-          className="inline-flex shrink-0 items-center gap-2 border border-[var(--color-ink)] px-4 py-2.5 text-xs uppercase tracking-[var(--tracking-label)] transition-colors hover:bg-[var(--color-green)] hover:border-[var(--color-green)] hover:text-[var(--color-cream)]"
+          className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-tl-2xl rounded-br-2xl rounded-tr-sm rounded-bl-sm border border-[var(--color-ink)] px-4 py-2.5 text-xs uppercase tracking-[var(--tracking-label)] transition-colors hover:bg-[var(--color-green)] hover:border-[var(--color-green)] hover:text-[var(--color-cream)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-green)]"
         >
           <span>privacy@voltandash.com</span>
           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -202,7 +202,7 @@ export default function PrivacyPolicy() {
         className="fixed top-0 left-0 right-0 z-50 h-[2px] origin-left bg-[var(--color-green)]"
       />
 
-      <main className="mx-auto max-w-6xl px-6 pt-28 pb-20 lg:px-12 lg:pt-32">
+      <main className="layout-container pt-28 pb-20 lg:pt-32">
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
@@ -223,7 +223,7 @@ export default function PrivacyPolicy() {
             <span>Effective date: November 30, 2026</span>
           </div>
 
-          <h1 className="mt-5 text-5xl sm:text-6xl lg:text-7xl">
+          <h1 className="mt-5 text-[clamp(2.5rem,6vw,4.5rem)] leading-[0.95]">
             Privacy Policy
           </h1>
 
@@ -236,7 +236,7 @@ export default function PrivacyPolicy() {
         </motion.header>
 
         {/* Asymmetric two-column layout: sticky index + hairline-ruled clauses */}
-        <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[15rem_1fr] lg:gap-16">
+        <div className="mt-12 grid grid-cols-1 gap-[var(--layout-grid-row-gap)] lg:grid-cols-[16rem_minmax(0,1fr)]">
           <aside className="hidden lg:block">
             <nav
               aria-label="Policy sections"
@@ -253,7 +253,7 @@ export default function PrivacyPolicy() {
                       <button
                         type="button"
                         onClick={() => jumpToClause(clause.id)}
-                        className={`group flex w-full items-baseline gap-3 py-2 text-left text-xs uppercase tracking-[var(--tracking-label)] transition-colors ${
+                        className={`group flex w-full cursor-pointer items-baseline gap-3 py-2 text-left text-xs uppercase tracking-[var(--tracking-label)] transition-colors ${
                           active
                             ? "text-[var(--color-green)] font-medium"
                             : "text-[var(--color-ink)]/70 hover:text-[var(--color-ink)]"
@@ -299,7 +299,7 @@ export default function PrivacyPolicy() {
                     type="button"
                     onClick={() => toggleClause(clause.id)}
                     aria-expanded={isOpen}
-                    className="group flex w-full items-start justify-between gap-6 text-left"
+                    className="group flex w-full cursor-pointer items-start justify-between gap-6 text-left"
                   >
                     <div className="grid gap-1.5 sm:grid-cols-[3rem_1fr] sm:items-baseline sm:gap-4">
                       <span className="font-mono text-xs tracking-[0.14em] text-[var(--color-ink)]/55">
@@ -315,7 +315,7 @@ export default function PrivacyPolicy() {
                       </div>
                     </div>
 
-                    <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center border border-[var(--color-ink)]/25 text-[var(--color-ink)] transition-colors group-hover:border-[var(--color-green)] group-hover:text-[var(--color-green)]">
+                    <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-tl-sm rounded-tr-lg rounded-bl-lg rounded-br-sm border border-[var(--color-ink)]/25 text-[var(--color-ink)] transition-colors group-hover:border-[var(--color-green)] group-hover:text-[var(--color-green)]">
                       {isOpen ? (
                         <Minus className="h-3.5 w-3.5" />
                       ) : (
@@ -348,7 +348,7 @@ export default function PrivacyPolicy() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, ease: EASE_CINEMATIC }}
-              className="mt-12 flex flex-col justify-between gap-6 bg-[var(--color-green)] px-6 py-8 text-[var(--color-cream)] sm:flex-row sm:items-center sm:px-8"
+              className="mt-12 flex flex-col justify-between gap-6 rounded-tl-2xl rounded-br-2xl rounded-tr-sm rounded-bl-sm bg-[var(--color-green)] px-6 py-8 text-[var(--color-cream)] sm:flex-row sm:items-center sm:px-8"
             >
               <div>
                 <p className="text-[var(--fs-label)] uppercase tracking-[var(--tracking-label)] text-[var(--color-cream)]/70">
@@ -368,7 +368,7 @@ export default function PrivacyPolicy() {
               </div>
               <a
                 href="mailto:support@voltandash.com"
-                className="inline-flex shrink-0 items-center gap-2 border border-[var(--color-cream)]/40 px-4 py-2.5 text-[var(--fs-label)] uppercase tracking-[var(--tracking-label)] transition-colors hover:bg-[var(--color-cream)] hover:text-[var(--color-green)]"
+                className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-tl-2xl rounded-br-2xl rounded-tr-sm rounded-bl-sm border border-[var(--color-cream)]/40 px-4 py-2.5 text-[var(--fs-label)] uppercase tracking-[var(--tracking-label)] transition-colors hover:bg-[var(--color-cream)] hover:text-[var(--color-green)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-cream)]"
               >
                 <span>Email Support</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />

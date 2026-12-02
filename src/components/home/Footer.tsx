@@ -15,23 +15,20 @@ const LINK_GROUPS = [
     links: [
       { label: "New Arrivals", href: "/collections/new" },
       { label: "Best Sellers", href: "/collections/best" },
-      { label: "Sale", href: "/collections/sale" },
     ],
   },
   {
     title: "Company",
     links: [
-      { label: "About Us", href: "/about" },
-      { label: "Careers", href: "/careers" },
       { label: "Contact", href: "/contact" },
     ],
   },
   {
     title: "Support",
     links: [
-      { label: "Help Center", href: "/help" },
-      { label: "Returns", href: "/returns" },
       { label: "Shipping", href: "/shipping" },
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Terms & Conditions", href: "/terms" },
     ],
   },
 ];
@@ -70,16 +67,16 @@ export default function Footer() {
         </div>
         {/* Social icons */}
         <div className="flex items-center space-x-4 justify-center md:justify-end">
-          <a href="#" aria-label="Facebook" className="text-[var(--color-dark)] hover:text-gray-600 transition-colors">
+          <a href="https://facebook.com" aria-label="Facebook" className="text-[var(--color-dark)] hover:text-gray-600 transition-colors">
             <Facebook size={24} />
           </a>
-          <a href="#" aria-label="Twitter" className="text-[var(--color-dark)] hover:text-gray-600 transition-colors">
+          <a href="https://x.com" aria-label="X" className="text-[var(--color-dark)] hover:text-gray-600 transition-colors">
             <Twitter size={24} />
           </a>
-          <a href="#" aria-label="Instagram" className="text-[var(--color-dark)] hover:text-gray-600 transition-colors">
+          <a href="https://instagram.com" aria-label="Instagram" className="text-[var(--color-dark)] hover:text-gray-600 transition-colors">
             <Instagram size={24} />
           </a>
-          <a href="#" aria-label="LinkedIn" className="text-[var(--color-dark)] hover:text-gray-600 transition-colors">
+          <a href="https://linkedin.com" aria-label="LinkedIn" className="text-[var(--color-dark)] hover:text-gray-600 transition-colors">
             <Linkedin size={24} />
           </a>
         </div>

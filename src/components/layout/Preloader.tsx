@@ -2,13 +2,17 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import {
+  BRAND_CURTAIN_DURATION,
+  BRAND_CURTAIN_EASE,
+} from "@/lib/animations/transitionMotion";
 
 const WORDS = ["ENGINEERED", "FOR", "MOTION"];
 const WORD_DURATION = 650;       // each word's visible time
 const WORD_GAP = 450;            // pause after last word before wordmark
 const WORDMARK_REVEAL = 900;     // clip-path reveal duration
 const WORDMARK_HOLD = 1100;      // how long the fully revealed wordmark sits still
-const CURTAIN_DURATION = 950;    // panel slide duration
+const CURTAIN_DURATION = BRAND_CURTAIN_DURATION * 1000;
 
 export default function Preloader() {
   const [phase, setPhase] = useState<"words" | "wordmark" | "curtain" | "done">("words");
@@ -61,7 +65,7 @@ export default function Preloader() {
               className="relative"
               initial={{ clipPath: "inset(0 100% 0 0)" }}
               animate={{ clipPath: "inset(0 0% 0 0)" }}
-              transition={{ duration: WORDMARK_REVEAL / 1000, ease: [0.65, 0, 0.35, 1] }}
+              transition={{ duration: WORDMARK_REVEAL / 1000, ease: BRAND_CURTAIN_EASE }}
             >
               <span
                 style={{ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: "clamp(2rem,6vw,4rem)", color: "var(--color-ink)", whiteSpace: "nowrap" }}
@@ -78,14 +82,14 @@ export default function Preloader() {
           <motion.div
             initial={{ x: 0 }}
             animate={{ x: "-100%" }}
-            transition={{ duration: CURTAIN_DURATION / 1000, ease: [0.65, 0, 0.35, 1] }}
+            transition={{ duration: BRAND_CURTAIN_DURATION, ease: BRAND_CURTAIN_EASE }}
             className="absolute left-0 top-0 h-full w-1/2"
             style={{ background: "var(--color-cream)" }}
           />
           <motion.div
             initial={{ x: 0 }}
             animate={{ x: "100%" }}
-            transition={{ duration: CURTAIN_DURATION / 1000, ease: [0.65, 0, 0.35, 1] }}
+            transition={{ duration: BRAND_CURTAIN_DURATION, ease: BRAND_CURTAIN_EASE }}
             className="absolute right-0 top-0 h-full w-1/2"
             style={{ background: "var(--color-cream)" }}
           />

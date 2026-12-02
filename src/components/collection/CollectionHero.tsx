@@ -12,19 +12,36 @@ const ALL_HERO = {
 export default function CollectionHero({ slug }: { slug: string }) {
   const category = CATEGORIES.find((c) => c.slug === slug);
   const isAll = slug === "all";
-  const name = isAll ? ALL_HERO.name : (category?.name ?? slug);
-  const tagline = isAll ? ALL_HERO.tagline : (category?.tagline ?? "");
-  const image = isAll ? ALL_HERO.image : `/images/assets/hero/${slug}.jpg`;
+  const isNew = slug === "new";
+  const isBest = slug === "best";
+  const name = isAll
+    ? ALL_HERO.name
+    : isNew
+      ? "New Arrivals"
+      : isBest
+        ? "Best Sellers"
+        : (category?.name ?? slug);
+  const tagline = isAll
+    ? ALL_HERO.tagline
+    : isNew
+      ? "The latest pieces from the studio"
+      : isBest
+        ? "The pieces our clients return to"
+        : (category?.tagline ?? "");
+  const image =
+    isAll || isNew || isBest
+      ? ALL_HERO.image
+      : `/images/assets/hero/${slug}.jpg`;
 
   return (
-    <section data-navbar-theme="dark" className="relative w-full overflow-hidden" style={{ height: "56dvh" }}>
+    <section data-navbar-theme="dark" className="relative w-full overflow-hidden" style={{ height: "68dvh" }}>
       <Image
         src={image}
         alt={name}
         fill
         sizes="100vw"
         preload
-        className="object-cover"
+        className="object-cover object-top"
       />
       <div
         className="absolute inset-0"

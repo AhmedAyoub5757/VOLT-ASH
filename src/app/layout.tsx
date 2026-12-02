@@ -6,6 +6,7 @@ import "aos/dist/aos.css";
 import SmoothScrollProvider from "@/components/layout/SmoothScrollProvider";
 import Navbar, { NavbarFallback } from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import PageTransitions from "@/components/layout/PageTransitions";
 import "@/lib/animations/gsapUtils";
 import Preloader from "@/components/layout/Preloader";
 import AOSProvider from "@/components/layout/AOSProvider";
@@ -93,14 +94,24 @@ export default function RootLayout({
       <body>
         <Preloader />
         <SmoothScrollProvider>
-          <Suspense fallback={<NavbarFallback />}>
-            <Navbar />
+          <Suspense
+            fallback={
+              <>
+                <NavbarFallback />
+                {children}
+                <Footer />
+              </>
+            }
+          >
+            <PageTransitions>
+              <Navbar />
+              {children}
+              <Footer />
+            </PageTransitions>
           </Suspense>
           <Suspense fallback={null}>
             <AOSProvider />
           </Suspense>
-          {children}
-          <Footer />
         </SmoothScrollProvider>
       </body>
     </html>

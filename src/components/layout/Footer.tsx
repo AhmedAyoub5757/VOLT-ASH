@@ -177,7 +177,7 @@ export default function Footer() {
                   fontSize: "var(--fs-label)",
                   letterSpacing: "var(--tracking-label)",
                 }}
-                className="group inline-flex items-center gap-2 bg-[var(--color-cream)] text-[var(--color-ink)] px-7 py-3.5 rounded-full font-bold uppercase shadow-md transition-all duration-300 hover:-translate-y-1 hover:bg-[var(--color-green)] hover:text-[var(--color-cream)] hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-cream)]"
+                className="group inline-flex items-center gap-2 bg-[var(--color-cream)] text-[var(--color-ink)] px-7 py-3.5 rounded-tl-2xl rounded-br-2xl rounded-tr-sm rounded-bl-sm font-bold uppercase shadow-md transition-all duration-300 hover:-translate-y-1 hover:bg-[var(--color-green)] hover:text-[var(--color-cream)] hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-cream)]"
               >
                 <span>Let&apos;s Chat!</span>
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -220,10 +220,6 @@ export default function Footer() {
                 © {currentYear ? `${currentYear} ` : ""}Fashion House
               </p>
 
-              <div className="inline-flex items-center gap-2 border-[1.5px] border-[#1a1a1a] bg-[#1a1a1a] text-[#fffaf0] px-3 py-1 rounded text-[10px] font-bold uppercase tracking-widest cursor-default">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ff93a4]" />
-                <span>Crafted with care for motion</span>
-              </div>
             </motion.div>
           </div>
 

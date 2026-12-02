@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   images: {
     formats: ["image/avif", "image/webp"],
+    localPatterns: [
+      { pathname: "/assets/testimonials/**", search: "?v=2" },
+      { pathname: "/**", search: "" },
+    ],
   },
   turbopack: {
     rules: {

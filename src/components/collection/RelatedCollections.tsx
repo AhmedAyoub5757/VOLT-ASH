@@ -6,7 +6,7 @@ export default function RelatedCollections({ currentSlug }: { currentSlug: strin
   const others = CATEGORIES.filter((c) => c.slug !== currentSlug);
 
   return (
-    <section data-navbar-theme="dark" className="layout-section w-full" style={{ background: "#090e0b" }}>
+    <section data-navbar-theme="dark" className="layout-section w-full" style={{ background: "var(--color-forest)" }}>
       <div className="layout-container flex flex-col gap-8">
         <span className="text-[11px] font-medium uppercase tracking-[0.4em] text-center" style={{ fontFamily: "var(--font-ui)", color: "var(--color-cream)" }}>
           Explore More

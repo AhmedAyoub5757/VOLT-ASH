@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 import { PRODUCTS } from "@/lib/data/products";
 import { FilterState, applyFilters } from "@/lib/filters";
@@ -20,11 +20,25 @@ export default function CollectionPage() {
     sizes: [],
     fits: [],
     priceBand: null,
-    sort: "bestseller",
+    sort: slug === "new" ? "newest" : "bestseller",
   });
 
+  useEffect(() => {
+    setFilters({
+      sizes: [],
+      fits: [],
+      priceBand: null,
+      sort: slug === "new" ? "newest" : "bestseller",
+    });
+  }, [slug]);
+
   const categoryProducts = useMemo(
-    () => (slug === "all" ? PRODUCTS : PRODUCTS.filter((p) => p.categorySlug === slug)),
+    () => {
+      if (slug === "all") return PRODUCTS;
+      if (slug === "new") return PRODUCTS.filter((product) => product.badge === "New");
+      if (slug === "best") return PRODUCTS.filter((product) => product.badge === "Bestseller");
+      return PRODUCTS.filter((product) => product.categorySlug === slug);
+    },
     [slug]
   );
 

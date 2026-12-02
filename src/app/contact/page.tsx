@@ -59,7 +59,7 @@ export default function ContactPage() {
 
   return (
     <div className="min-h-screen bg-[var(--color-cream)] text-[var(--color-ink)]">
-      <main className="mx-auto max-w-6xl px-6 pt-28 pb-20 lg:px-12 lg:pt-32">
+      <main className="layout-container pt-28 pb-20 lg:pt-32">
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
@@ -80,7 +80,9 @@ export default function ContactPage() {
             <span>Response window: 1–2 business days</span>
           </div>
 
-          <h1 className="mt-5 text-5xl sm:text-6xl lg:text-7xl">Contact</h1>
+          <h1 className="mt-5 text-[clamp(2.5rem,6vw,4.5rem)] leading-[0.95]">
+            Contact
+          </h1>
 
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--color-ink)]/85">
             Reach out to VOLT &amp; ASH regarding active orders, sizing and
@@ -89,7 +91,7 @@ export default function ContactPage() {
         </motion.header>
 
         {/* Two-column layout: direct channels + frontend form / success UI */}
-        <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[18rem_1fr] lg:gap-16">
+        <div className="mt-12 grid grid-cols-1 gap-[var(--layout-grid-row-gap)] lg:grid-cols-[16rem_minmax(0,1fr)]">
           <aside className="space-y-8 border-t border-[var(--color-ink)]/20 pt-6">
             <div>
               <p className="text-[var(--fs-label)] uppercase tracking-[var(--tracking-label)] text-[var(--color-ink)]/60">
@@ -135,7 +137,7 @@ export default function ContactPage() {
               </ul>
             </div>
 
-            <div className="bg-[var(--color-green)] p-6 text-[var(--color-cream)]">
+            <div className="rounded-tl-2xl rounded-br-2xl rounded-tr-sm rounded-bl-sm bg-[var(--color-green)] p-6 text-[var(--color-cream)]">
               <p className="text-[var(--fs-label)] uppercase tracking-[var(--tracking-label)] text-[var(--color-cream)]/70">
                 Desk Hours
               </p>
@@ -157,7 +159,7 @@ export default function ContactPage() {
                   transition={{ duration: 0.45, ease: EASE_CINEMATIC }}
                   role="status"
                   aria-live="polite"
-                  className="border border-[var(--color-ink)]/20 bg-[var(--color-cream)] p-8 sm:p-10"
+                  className="rounded-tl-2xl rounded-br-2xl rounded-tr-sm rounded-bl-sm border border-[var(--color-ink)]/20 bg-[var(--color-cream)] p-8 sm:p-10"
                 >
                   <div className="flex items-center gap-3 text-[var(--color-green)]">
                     <span className="flex h-9 w-9 items-center justify-center bg-[var(--color-green)] text-[var(--color-cream)]">
@@ -214,7 +216,7 @@ export default function ContactPage() {
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="inline-flex items-center gap-2 border border-[var(--color-ink)] px-5 py-3 text-[var(--fs-label)] uppercase tracking-[var(--tracking-label)] transition-colors hover:border-[var(--color-green)] hover:bg-[var(--color-green)] hover:text-[var(--color-cream)]"
+                      className="inline-flex cursor-pointer items-center gap-2 rounded-tl-2xl rounded-br-2xl rounded-tr-sm rounded-bl-sm border border-[var(--color-ink)] px-5 py-3 text-[var(--fs-label)] uppercase tracking-[var(--tracking-label)] transition-colors hover:border-[var(--color-forest)] hover:bg-[var(--color-forest)] hover:text-[var(--color-cream)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-forest)]"
                     >
                       <span>Send Another Message</span>
                     </button>
@@ -248,10 +250,10 @@ export default function ContactPage() {
                             onClick={() =>
                               setForm((prev) => ({ ...prev, topic: item }))
                             }
-                            className={`border px-4 py-2 text-[var(--fs-label)] uppercase tracking-[var(--tracking-label)] transition-colors ${
+                            className={`cursor-pointer rounded-tl-2xl rounded-br-2xl rounded-tr-sm rounded-bl-sm border px-4 py-2 text-[var(--fs-label)] uppercase tracking-[var(--tracking-label)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-green)] ${
                               selected
-                                ? "border-[var(--color-green)] bg-[var(--color-green)] text-[var(--color-cream)]"
-                                : "border-[var(--color-ink)]/25 text-[var(--color-ink)]/80 hover:border-[var(--color-ink)]"
+                                ? "border-[var(--color-green)] bg-[var(--color-green)] text-white"
+                                : "border-[var(--color-ink)]/25 text-[var(--color-ink)]/80"
                             }`}
                           >
                             {item}
@@ -338,13 +340,10 @@ export default function ContactPage() {
                     />
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-ink)]/15 pt-6">
-                    <span className="font-mono text-xs text-[var(--color-ink)]/60">
-                      Frontend preview mode — no external request sent.
-                    </span>
+                  <div className="flex flex-wrap items-center justify-end gap-4 border-t border-[var(--color-ink)]/15 pt-6">
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-2 bg-[var(--color-green)] px-6 py-3.5 text-[var(--fs-label)] uppercase tracking-[var(--tracking-label)] text-[var(--color-cream)] transition-opacity hover:opacity-90"
+                      className="inline-flex cursor-pointer items-center gap-2 rounded-tl-2xl rounded-br-2xl rounded-tr-sm rounded-bl-sm bg-[var(--color-green)] px-6 py-3.5 text-[var(--fs-label)] uppercase tracking-[var(--tracking-label)] text-white transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-green)]"
                     >
                       <span>Send Inquiry</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />

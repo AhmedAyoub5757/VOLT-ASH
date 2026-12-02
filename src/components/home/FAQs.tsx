@@ -185,7 +185,7 @@ export default function FaqSection() {
                     className={`group relative max-w-[92%] sm:max-w-[78%] text-left px-6 sm:px-8 py-5 sm:py-6 border transition-colors duration-300 cursor-pointer overflow-hidden rounded-tl-[2.5rem] rounded-tr-[0.4rem] rounded-bl-[1.25rem] rounded-br-[2.75rem] ${
                       isOpen
                         ? "bg-[var(--color-red)] text-[var(--color-cream)] border-[var(--color-red)] shadow-[8px_8px_0px_0px_var(--color-ink)]"
-                        : "bg-white/90 hover:bg-[var(--color-ink)] text-[var(--color-ink)] hover:text-[var(--color-cream)] border-[var(--color-ink)]/20 hover:border-[var(--color-ink)] shadow-[4px_4px_0px_0px_rgba(26,26,26,0.12)] hover:shadow-[8px_8px_0px_0px_var(--color-red)]"
+                        : "bg-white/90 hover:bg-[var(--color-forest)] text-[var(--color-ink)] hover:text-[var(--color-cream)] border-[var(--color-ink)]/20 hover:border-[var(--color-forest)] shadow-[4px_4px_0px_0px_rgba(26,26,26,0.12)] hover:shadow-[8px_8px_0px_0px_var(--color-red)]"
                     }`}
                   >
                     {/* Subtle Diagonal Sheen Sweep on Hover */}
@@ -215,7 +215,7 @@ export default function FaqSection() {
                         className={`shrink-0 w-9 h-9 rounded-tl-xl rounded-br-xl rounded-tr-sm rounded-bl-sm flex items-center justify-center transition-colors duration-300 ${
                           isOpen
                             ? "bg-[var(--color-cream)] text-[var(--color-red)]"
-                            : "bg-[var(--color-ink)]/10 text-current group-hover:bg-[var(--color-red)] group-hover:text-[var(--color-cream)]"
+                            : "bg-[var(--color-forest)]/10 text-current group-hover:bg-[var(--color-red)] group-hover:text-[var(--color-cream)]"
                         }`}
                       >
                         <Plus className="w-4 h-4 stroke-[2.5]" />
@@ -261,7 +261,7 @@ export default function FaqSection() {
                             damping: 20,
                             delay: 0.08,
                           }}
-                          className="shrink-0 w-10 h-10 rounded-tl-sm rounded-tr-2xl rounded-bl-2xl rounded-br-sm bg-[var(--color-ink)] text-[var(--color-cream)] flex items-center justify-center shadow-md border border-[var(--color-pink)]/40"
+                          className="shrink-0 w-10 h-10 rounded-tl-sm rounded-tr-2xl rounded-bl-2xl rounded-br-sm bg-[var(--color-forest)] text-[var(--color-cream)] flex items-center justify-center shadow-md border border-[var(--color-pink)]/40"
                         >
                           <Sparkles className="w-4 h-4 text-[var(--color-pink)]" />
                         </motion.div>
@@ -286,7 +286,7 @@ export default function FaqSection() {
                               damping: 24,
                             },
                           }}
-                          className="relative bg-[var(--color-ink)] text-[var(--color-cream)] px-6 sm:px-8 py-5 sm:py-6 rounded-tl-[0.4rem] rounded-tr-[2.5rem] rounded-bl-[2.75rem] rounded-br-[1.25rem] shadow-[6px_6px_0px_0px_var(--color-pink)] border border-[var(--color-ink)]"
+                          className="relative bg-[var(--color-forest)] text-[var(--color-cream)] px-6 sm:px-8 py-5 sm:py-6 rounded-tl-[0.4rem] rounded-tr-[2.5rem] rounded-bl-[2.75rem] rounded-br-[1.25rem] shadow-[6px_6px_0px_0px_var(--color-pink)] border border-[var(--color-forest)]"
                         >
                           {/* Animated Typing Pulse Dots */}
                           <div className="flex items-center gap-1.5 mb-2.5">

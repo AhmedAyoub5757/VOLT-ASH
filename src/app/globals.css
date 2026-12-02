@@ -294,7 +294,7 @@ a.motion-cta:active {
 }
 
 .navbar--open {
-  background: #090e0b;
+  background: var(--color-forest);
   color: var(--color-cream, #fffaf0);
   border-bottom-color: transparent;
 }
@@ -389,7 +389,7 @@ a.motion-cta:active {
   right: 0;
   z-index: 40;
   padding: 0 3rem 1rem;
-  background: #090e0b;
+  background: var(--color-forest);
   border-bottom: 1px solid rgba(255, 250, 240, 0.12);
   box-shadow: 0 32px 80px rgba(0, 0, 0, 0.48);
   max-height: calc(100dvh - 76px);
@@ -397,12 +397,12 @@ a.motion-cta:active {
 }
 
 .navbar__panel::-webkit-scrollbar-track {
-  background: #090e0b;
+  background: var(--color-forest);
 }
 
 .navbar__panel::-webkit-scrollbar-thumb {
   background: rgba(255, 250, 240, 0.38);
-  border-color: #090e0b;
+  border-color: var(--color-forest);
 }
 
 .navbar__panel::-webkit-scrollbar-thumb:hover {

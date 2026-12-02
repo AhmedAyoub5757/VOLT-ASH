@@ -149,7 +149,7 @@ export default function FeaturedProducts() {
         <div className="z-10 flex min-h-14 w-full items-center justify-center md:h-[62dvh] md:max-h-[580px]">
           <Link
             href={`/collections/${active.categorySlug}`}
-            className="group relative flex min-h-14 w-full cursor-pointer select-none items-center justify-center [writing-mode:horizontal-tb] md:h-full md:max-w-[280px] md:[writing-mode:vertical-rl]"
+            className="group relative flex min-h-14 w-full cursor-pointer select-none items-center justify-center [writing-mode:horizontal-tb] md:h-full md:max-w-[280px] md:[writing-mode:vertical-rl] md:rotate-180"
           >
             {/* Multi-line vertical text wrapping with zero truncation */}
             <h3

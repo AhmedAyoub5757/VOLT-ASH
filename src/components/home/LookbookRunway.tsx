@@ -217,6 +217,8 @@ export default function LookbookRunway() {
 
   return (
     <section
+      id="lookbook"
+      className="scroll-mt-24"
       style={{
         position: "relative",
         height: "100dvh",
