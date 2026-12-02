@@ -56,7 +56,7 @@ export default function BrandManifesto() {
           className="text-[clamp(2.2rem,5vw,4rem)]"
           style={{ fontFamily: "var(--font-display)", fontStyle: "italic", color: "var(--color-cream)", lineHeight: 1.25 }}
         >
-          We don't dress the body at rest.
+          We don&apos;t dress the body at rest.
           <br />
           We dress the body in motion.
         </motion.h2>

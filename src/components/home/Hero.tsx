@@ -43,7 +43,6 @@ const AUTO_SCROLL_MS = 3000;
 const AUTO_FADE_MS = 1000;
 
 const CURSOR_SIZE = 104;
-const BG = "#14241166"; // unused fallback
 
 const modN = (i: number) => ((i % N_SLIDES) + N_SLIDES) % N_SLIDES;
 const MOBILE_BREAKPOINT = 767;
@@ -432,7 +431,7 @@ export default function Hero() {
       }
     };
 
-    const onPointerUp = (e: PointerEvent) => {
+    const onPointerUp = () => {
       if (!dragRef.current.active) return;
       try { section.releasePointerCapture(dragRef.current.pointerId); } catch {}
       endDrag(true);
@@ -532,7 +531,6 @@ export default function Hero() {
               slide={slide}
               isFirst={isFirst}
               isOpen={openSlideKey === slide.id}
-              onExplore={() => setOpenSlideKey(slide.id)}
               assignRef={(el) => { slideRefs.current[i] = el; }}
             />
           );
@@ -592,9 +590,9 @@ export default function Hero() {
 
 /* ───────────────────────── SlideFrame ───────────────────────── */
 function SlideFrame({
-  slide, isFirst, isOpen, onExplore, assignRef,
+  slide, isFirst, isOpen, assignRef,
 }: {
-  slide: HeroSlide; isFirst: boolean; isOpen: boolean; onExplore: () => void;
+  slide: HeroSlide; isFirst: boolean; isOpen: boolean;
   assignRef: (el: HTMLDivElement | null) => void;
 }) {
   return (
@@ -639,7 +637,7 @@ function SlideFrame({
         </div>
 
         <div data-slide-content className="absolute inset-0 will-change-[opacity,filter,transform]" style={{ opacity: 0, filter: "blur(16px)" }}>
-          <SlideContent slide={slide} onExplore={onExplore} />
+          <SlideContent slide={slide} />
         </div>
       </div>
     </div>
@@ -647,7 +645,7 @@ function SlideFrame({
 }
 
 /* ───────────────────────── SlideContent ─────────────────────── */
-function SlideContent({ slide, onExplore }: { slide: HeroSlide; onExplore: () => void }) {
+function SlideContent({ slide }: { slide: HeroSlide }) {
   const cream = "var(--color-cream)";
   return (
     <div className="relative h-full w-full p-[5.5dvh_6dvh] max-sm:p-4" style={{ color: cream }}>

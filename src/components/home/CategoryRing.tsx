@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { RING_CATEGORIES, type RingCategory } from "@/lib/data/ringCategories";
+import { RING_CATEGORIES } from "@/lib/data/ringCategories";
 
 /* ─── Tuning constants (spec §18 adapted to VOLT & ASH) ───────── */
 const N = RING_CATEGORIES.length; // 6
@@ -50,7 +50,7 @@ export default function CategoryRing() {
   // State & interaction refs
   const [focalIdx, setFocalIdx] = useState(0);
   const [d0, setD0] = useState(140);
-  const [isChromium, setIsChromium] = useState(false);
+  const focalIdxRef = useRef(0);
 
   const posRef = useRef(0);
   const targetPosRef = useRef(0);
@@ -86,9 +86,13 @@ export default function CategoryRing() {
 
   // Check user agent once mounted
   useEffect(() => {
-    const ua = navigator.userAgent;
-    const isChromeLike = /Chrome\//.test(ua) && !/Edg\//.test(ua) && !/Safari\//.test(ua) ? true : /Chrome\//.test(ua);
-    setIsChromium(isChromeLike);
+    if (!/Chrome\//.test(navigator.userAgent)) return;
+    discsRef.current.forEach((disc) => {
+      if (!disc) return;
+      const filter = "url(#vis-glass) blur(0.4px) saturate(1.16) brightness(0.97)";
+      disc.style.backdropFilter = filter;
+      disc.style.setProperty("-webkit-backdrop-filter", filter);
+    });
   }, []);
 
   // Main animation engine & physics loop
@@ -104,7 +108,7 @@ export default function CategoryRing() {
 
     let ringRadius = S * (isPhone ? RING_R_PHONE : RING_R_DESKTOP);
     let ringCY = stageH * RING_CY_RATIO;
-    let stepAngle = (2 * Math.PI) / N;
+    const stepAngle = (2 * Math.PI) / N;
     let currentD0 = Math.round(Math.max(60, Math.min(184, S * (isPhone ? CARD_FACTOR_PHONE : CARD_FACTOR_DESKTOP))));
     setD0(currentD0);
 
@@ -180,7 +184,8 @@ export default function CategoryRing() {
 
       const curPos = posRef.current;
       const normalizedFocal = (((Math.round(curPos) % N) + N) % N);
-      if (normalizedFocal !== focalIdx) {
+      if (normalizedFocal !== focalIdxRef.current) {
+        focalIdxRef.current = normalizedFocal;
         setFocalIdx(normalizedFocal);
       }
 
@@ -515,12 +520,8 @@ export default function CategoryRing() {
               width: `${d0}px`,
               height: `${d0}px`,
               background: "rgba(240,244,250,.04)",
-              backdropFilter: isChromium
-                ? "url(#vis-glass) blur(0.4px) saturate(1.16) brightness(0.97)"
-                : "blur(4px) saturate(1.15) brightness(0.96)",
-              WebkitBackdropFilter: isChromium
-                ? "url(#vis-glass) blur(0.4px) saturate(1.16) brightness(0.97)"
-                : "blur(4px) saturate(1.15) brightness(0.96)",
+              backdropFilter: "blur(4px) saturate(1.15) brightness(0.96)",
+              WebkitBackdropFilter: "blur(4px) saturate(1.15) brightness(0.96)",
               boxShadow:
                 "0 20px 46px rgba(0,0,0,.45), 0 3px 10px rgba(0,0,0,.34), inset 0 0 0 1px rgba(255,255,255,.10)",
             }}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect, useCallback, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -37,6 +37,11 @@ const IDLE_HIDE_MS = 1400;
 const TOP_PX = 12;
 const SCROLL_DELTA = 8;
 
+function subscribeToScroll(callback: () => void) {
+  window.addEventListener("scroll", callback, { passive: true });
+  return () => window.removeEventListener("scroll", callback);
+}
+
 function categoryBySlug(slug: string) {
   return CATEGORIES.find((category) => category.slug === slug);
 }
@@ -70,14 +75,30 @@ export function NavbarFallback() {
 }
 
 export default function Navbar() {
-  const count = useCartStore((s) => s.totalCount());
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
   const [visible, setVisible] = useState(true);
-  const [scrolled, setScrolled] = useState(false);
-  const [onLight, setOnLight] = useState(
-    () => pathname !== "/" && !pathname.startsWith("/collections"),
+
+  return (
+    <NavbarContent
+      key={pathname}
+      pathname={pathname}
+      visible={visible}
+      setVisible={setVisible}
+    />
   );
+}
+
+function NavbarContent({
+  pathname,
+  visible,
+  setVisible,
+}: {
+  pathname: string;
+  visible: boolean;
+  setVisible: (visible: boolean) => void;
+}) {
+  const count = useCartStore((s) => s.totalCount());
+  const [open, setOpen] = useState(false);
 
   const headerRef = useRef<HTMLElement | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -85,7 +106,10 @@ export default function Navbar() {
   const lastY = useRef(0);
   const hovering = useRef(false);
   const openRef = useRef(open);
-  openRef.current = open;
+
+  useEffect(() => {
+    openRef.current = open;
+  }, [open]);
 
   const clearIdle = () => {
     if (idleTimer.current) clearTimeout(idleTimer.current);
@@ -98,7 +122,7 @@ export default function Navbar() {
       if (window.scrollY <= TOP_PX) return;
       setVisible(false);
     }, IDLE_HIDE_MS);
-  }, []);
+  }, [setVisible]);
 
   const surfaceIsLight = useCallback((y: number) => {
     const headerHeight = headerRef.current?.getBoundingClientRect().height ?? 72;
@@ -120,21 +144,29 @@ export default function Navbar() {
     return !hero;
   }, [pathname]);
 
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+  const getAppearance = useCallback(() => {
+    const y = window.scrollY;
+    return Number(y > TOP_PX) | (Number(surfaceIsLight(y)) << 1);
+  }, [surfaceIsLight]);
+  const getServerAppearance = useCallback(
+    () => Number(pathname !== "/" && !pathname.startsWith("/collections")) << 1,
+    [pathname],
+  );
+  const appearance = useSyncExternalStore(
+    subscribeToScroll,
+    getAppearance,
+    getServerAppearance,
+  );
+  const scrolled = (appearance & 1) !== 0;
+  const onLight = (appearance & 2) !== 0;
 
   useEffect(() => {
     lastY.current = window.scrollY;
-    setScrolled(window.scrollY > TOP_PX);
-    setOnLight(surfaceIsLight(window.scrollY));
     if (window.scrollY > TOP_PX) armIdleHide();
 
     const handleScroll = () => {
       const y = window.scrollY;
       const delta = y - lastY.current;
-      setScrolled(y > TOP_PX);
-      setOnLight(surfaceIsLight(y));
 
       if (Math.abs(delta) < SCROLL_DELTA) return;
       lastY.current = y;
@@ -167,7 +199,7 @@ export default function Navbar() {
       window.removeEventListener("scroll", handleScroll);
       clearIdle();
     };
-  }, [armIdleHide, surfaceIsLight]);
+  }, [armIdleHide, setVisible]);
 
   useEffect(() => {
     if (!open) return;

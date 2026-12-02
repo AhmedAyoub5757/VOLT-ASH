@@ -25,7 +25,6 @@ export default function LookbookRunway() {
   const ringRef = useRef<HTMLDivElement | null>(null);
   const modelRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [activeIdx, setActiveIdx] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
 
   // Runway physics refs
   const targetRef = useRef(0);
@@ -40,10 +39,6 @@ export default function LookbookRunway() {
   }, []);
 
   useEffect(() => {
-    if (!isPlaying) {
-      if (timerRef.current) clearInterval(timerRef.current);
-      return;
-    }
     timerRef.current = setInterval(() => {
       advance();
     }, AUTO_ROTATE_MS);
@@ -51,7 +46,7 @@ export default function LookbookRunway() {
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [isPlaying, advance]);
+  }, [advance]);
 
   useEffect(() => {
     const stage = stageRef.current;

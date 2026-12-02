@@ -35,7 +35,7 @@ export default function NotFound() {
         className="max-w-[40ch] text-[15px]"
         style={{ fontFamily: "var(--font-ui)", color: "rgba(26,26,26,0.6)" }}
       >
-        This look doesn't exist in our line.
+        This look doesn&apos;t exist in our line.
       </motion.p>
 
       <motion.div initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.6, delay: 0.5 }} style={{ height: 1, width: 48, background: "var(--color-red)" }} />

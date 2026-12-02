@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ChevronDown, Check, ShoppingCart } from "lucide-react";
@@ -74,8 +74,11 @@ function EditorialAccordion({
 
 export default function ProductPage() {
   const params = useParams<{ slug: string }>();
-  const product = PRODUCTS.find((p) => p.id === params.slug);
+  return <ProductContent key={params.slug} slug={params.slug} />;
+}
 
+function ProductContent({ slug }: { slug: string }) {
+  const product = PRODUCTS.find((p) => p.id === slug);
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
   const [added, setAdded] = useState(false);
@@ -85,11 +88,6 @@ export default function ProductPage() {
     () => (product ? getReviewsForProduct(product.id) : []),
     [product],
   );
-
-  useEffect(() => {
-    setSelectedSize(null);
-    setAdded(false);
-  }, [params.slug]);
 
   if (!product) {
     return (

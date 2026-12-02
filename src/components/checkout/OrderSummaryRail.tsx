@@ -5,8 +5,6 @@ import Image from "next/image";
 import type { CartItem } from "@/lib/store/cartStore";
 import { getProductImageSrc } from "@/lib/data/products";
 
-import FAQSection from "@/components/home/FAQs";
-
 export default function OrderSummaryRail({ items, subtotal, total }: { items: CartItem[]; subtotal: number; total: number }) {
   const shipping = Math.max(0, total - subtotal);
   const unitCount = items.reduce((sum, item) => sum + item.qty, 0);
