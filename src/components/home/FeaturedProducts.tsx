@@ -126,38 +126,20 @@ export default function FeaturedProducts() {
         }}
       />
 
-      {/* ── Section Header (Generous bottom margin so content never sticks to it) ── */}
-      <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-6 mb-[clamp(36px,6dvh,64px)] gap-4 shrink-0">
-        <div>
-          <div className="flex items-center gap-2.5 text-[10.5px] uppercase font-semibold tracking-[0.34em] text-[var(--color-red)] mb-2">
-            <span className="flex h-1.5 w-1.5 rounded-full bg-[var(--color-red)] animate-ping" />
-            Curated Atelier Showcase
-          </div>
-          <h2
-            className="font-normal uppercase"
-            style={{
-              fontFamily: "var(--font-display)",
-              fontSize: "clamp(2rem, 3.8vw, 3.4rem)",
-              lineHeight: 1,
-              letterSpacing: "-0.015em",
-              color: "var(--color-cream)",
-            }}
-          >
-            The Permanent Collection
-          </h2>
-        </div>
-
-        <p
-          className="max-w-[34ch] text-[13.5px] md:text-right shrink-0"
+      {/* ── Section Header ── */}
+      <div className="relative z-10 border-b border-white/10 pb-6 mb-[clamp(36px,6dvh,64px)] shrink-0">
+        <h2
+          className="font-normal uppercase"
           style={{
             fontFamily: "var(--font-display)",
-            fontStyle: "italic",
-            color: "rgba(255,250,240,0.6)",
-            lineHeight: 1.45,
+            fontSize: "clamp(2rem, 3.8vw, 3.4rem)",
+            lineHeight: 1,
+            letterSpacing: "-0.015em",
+            color: "var(--color-cream)",
           }}
         >
-          Form follows instinct. Discover the core silhouettes defining the season.
-        </p>
+          The Permanent Collection
+        </h2>
       </div>
 
       {/* ── Perfectly Symmetrical 3-Column Stage (LHS = Center = RHS in width) ── */}
@@ -167,7 +149,7 @@ export default function FeaturedProducts() {
         <div className="z-10 flex min-h-14 w-full items-center justify-center md:h-[62dvh] md:max-h-[580px]">
           <Link
             href={`/collections/${active.categorySlug}`}
-            className="group relative flex min-h-14 w-full cursor-pointer select-none items-center justify-center [writing-mode:horizontal-tb] md:h-full md:max-w-[280px] md:[writing-mode:vertical-rl] md:[transform:rotate(180deg)]"
+            className="group relative flex min-h-14 w-full cursor-pointer select-none items-center justify-center [writing-mode:horizontal-tb] md:h-full md:max-w-[280px] md:[writing-mode:vertical-rl]"
           >
             {/* Multi-line vertical text wrapping with zero truncation */}
             <h3

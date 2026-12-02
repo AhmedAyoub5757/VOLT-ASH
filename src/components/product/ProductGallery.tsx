@@ -23,7 +23,7 @@ export default function ProductGallery({
     <div className="flex flex-col gap-4">
       {/* Main Lookbook Frame */}
       <div
-        className="group relative aspect-[4/5] w-full overflow-hidden rounded-[24px] border border-[var(--color-ink)]/12"
+        className="group relative aspect-square w-full overflow-hidden rounded-[24px] border border-[var(--color-ink)]/12"
         style={{ background: "rgba(255, 147, 164, 0.16)" }}
       >
         <Image

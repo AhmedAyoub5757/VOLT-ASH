@@ -46,6 +46,23 @@ const CURSOR_SIZE = 104;
 const BG = "#14241166"; // unused fallback
 
 const modN = (i: number) => ((i % N_SLIDES) + N_SLIDES) % N_SLIDES;
+const MOBILE_BREAKPOINT = 767;
+
+function getHeroLayout(viewportWidth: number) {
+  const isMobile = viewportWidth <= MOBILE_BREAKPOINT;
+  const slideVh = isMobile ? 62 : SLIDE_VH;
+  const gapVh = isMobile ? 4 : GAP_VH;
+  const sectionVh = isMobile ? 78 : 100;
+
+  return {
+    isMobile,
+    slideVh,
+    gapVh,
+    pitchVh: slideVh + gapVh,
+    maskVh: isMobile ? 5 : MASK_VH,
+    topPadVh: (sectionVh - slideVh) / 2,
+  };
+}
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -89,24 +106,28 @@ export default function Hero() {
     if (!section || !track) return;
 
     let viewportH = window.innerHeight;
-    let pitch = (viewportH * PITCH_VH) / 100;
-    let slideH = (viewportH * SLIDE_VH) / 100;
+    let vhToPx = viewportH / 100;
+    let layout = getHeroLayout(window.innerWidth);
+    let pitch = (viewportH * layout.pitchVh) / 100;
+    let slideH = (viewportH * layout.slideVh) / 100;
     let dragThresh = (viewportH * DRAG_THRESHOLD_VH) / 100;
-    let topPad = (viewportH * TOP_PAD_VH) / 100;
+    let topPad = (viewportH * layout.topPadVh) / 100;
 
     const recomputeSizes = () => {
       viewportH = window.innerHeight;
-      pitch = (viewportH * PITCH_VH) / 100;
-      slideH = (viewportH * SLIDE_VH) / 100;
+      vhToPx = viewportH / 100;
+      layout = getHeroLayout(window.innerWidth);
+      pitch = (viewportH * layout.pitchVh) / 100;
+      slideH = (viewportH * layout.slideVh) / 100;
       dragThresh = (viewportH * DRAG_THRESHOLD_VH) / 100;
-      topPad = (viewportH * TOP_PAD_VH) / 100;
+      topPad = (viewportH * layout.topPadVh) / 100;
       if (!autoScrollingRef.current) {
         targetYRef.current = topPad - idxRef.current * pitch;
         yRef.current = targetYRef.current;
       }
     };
     recomputeSizes();
-    yRef.current = ((TOP_PAD_VH - AUTO_START_IDX * PITCH_VH) * window.innerHeight) / 100;
+    yRef.current = topPad - AUTO_START_IDX * pitch;
     targetYRef.current = yRef.current;
 
     const maybeWrap = () => {
@@ -150,17 +171,16 @@ export default function Hero() {
 
     /* ── Entrance timeline ──────────────────────────────────── */
     const tweenObj = { p: 0 };
-    const vhToPx = window.innerHeight / 100;
     const slideEls = slideRefs.current;
     let timelineCompletedOnce = false;
 
     const onScrollUpdate = () => {
       const p = tweenObj.p;
       const idxF = AUTO_START_IDX + (AUTO_END_IDX - AUTO_START_IDX) * p;
-      yRef.current = (TOP_PAD_VH - idxF * PITCH_VH) * vhToPx;
+      yRef.current = (layout.topPadVh - idxF * layout.pitchVh) * vhToPx;
       targetYRef.current = yRef.current;
 
-      const visualPitchPx = PITCH_VH * vhToPx;
+      const visualPitchPx = layout.pitchVh * vhToPx;
       for (let i = 0; i < slideEls.length; i++) {
         const el = slideEls[i];
         if (!el) continue;
@@ -247,7 +267,7 @@ export default function Hero() {
       }
       track.style.transform = `translate3d(0, ${yRef.current}px, 0)`;
       const y = yRef.current;
-      const viewCenter = viewportH / 2;
+      const viewCenter = section.clientHeight / 2;
 
       for (let i = 0; i < TOTAL_RENDERED; i++) {
         const ref = slideRefs.current[i];
@@ -344,6 +364,7 @@ export default function Hero() {
     /* ── Input handlers ─────────────────────────────────────── */
     const onWheel = (e: WheelEvent) => {
       if (!onSectionRef.current) return;
+      if (layout.isMobile) return;
       const target = e.target as HTMLElement | null;
       if (target?.closest("[data-no-drag]")) return;
       e.preventDefault();
@@ -357,6 +378,7 @@ export default function Hero() {
 
     const onPointerDown = (e: PointerEvent) => {
       if (!onSectionRef.current) return;
+      if (e.pointerType === "touch") return;
       if (e.pointerType === "mouse" && e.button !== 0) return;
       const target = e.target as HTMLElement | null;
       if (target?.closest("[data-no-drag]")) return;
@@ -374,8 +396,10 @@ export default function Hero() {
     const onPointerMove = (e: PointerEvent) => {
       cursorPos.current.x = e.clientX;
       cursorPos.current.y = e.clientY;
-      const topThreshold = (window.innerHeight * MASK_VH) / 100;
-      const bottomThreshold = window.innerHeight - (window.innerHeight * MASK_VH) / 100;
+      const sectionBounds = section.getBoundingClientRect();
+      const maskSize = (window.innerHeight * layout.maskVh) / 100;
+      const topThreshold = sectionBounds.top + maskSize;
+      const bottomThreshold = sectionBounds.bottom - maskSize;
       if (e.clientY < topThreshold) cursorZoneRef.current = "top";
       else if (e.clientY > bottomThreshold) cursorZoneRef.current = "bottom";
       else cursorZoneRef.current = null;
@@ -477,7 +501,7 @@ export default function Hero() {
       ref={sectionRef}
       data-aos-ignore
       data-navbar-theme="light"
-      className="relative h-[100dvh] w-full overflow-hidden select-none [--hero-pad-x:7.5dvh] max-sm:[--hero-pad-x:2dvh]"
+      className="home-hero relative h-[100dvh] max-md:h-[78dvh] w-full overflow-hidden select-none [--hero-pad-x:7.5dvh] max-sm:[--hero-pad-x:2dvh] [--hero-slide-height:80dvh] [--hero-slide-gap:5dvh] [--hero-top-pad:10dvh] [--hero-mask-height:10dvh] max-md:[--hero-slide-height:62dvh] max-md:[--hero-slide-gap:4dvh] max-md:[--hero-top-pad:8dvh] max-md:[--hero-mask-height:5dvh]"
       style={{ background: "var(--color-cream)", cursor: "none" }}
     >
       <svg aria-hidden className="pointer-events-none absolute" style={{ width: 0, height: 0 }}>
@@ -492,7 +516,7 @@ export default function Hero() {
         ref={trackRef}
         className="absolute inset-x-0 top-0 will-change-transform"
         style={{
-          touchAction: "none",
+          touchAction: "pan-y",
           paddingLeft: "var(--hero-pad-x)",
           paddingRight: "var(--hero-pad-x)",
           transform: `translate3d(0, ${TOP_PAD_VH - AUTO_START_IDX * PITCH_VH}dvh, 0)`,
@@ -515,8 +539,8 @@ export default function Hero() {
         })}
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-30" style={{ height: `${MASK_VH}dvh`, background: `linear-gradient(180deg, var(--color-cream) 0%, rgba(255,250,240,0) 100%)` }} />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30" style={{ height: `${MASK_VH}dvh`, background: `linear-gradient(0deg, var(--color-cream) 0%, rgba(255,250,240,0) 100%)` }} />
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-30" style={{ height: "var(--hero-mask-height)", background: `linear-gradient(180deg, var(--color-cream) 0%, rgba(255,250,240,0) 100%)` }} />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30" style={{ height: "var(--hero-mask-height)", background: `linear-gradient(0deg, var(--color-cream) 0%, rgba(255,250,240,0) 100%)` }} />
 
       {autoScrolling && (
         <div
@@ -577,7 +601,7 @@ function SlideFrame({
     <div
       ref={assignRef}
       className="relative w-full"
-      style={{ height: `${SLIDE_VH}dvh`, marginBottom: `${GAP_VH}dvh`, perspective: "2000px", opacity: 0 }}
+      style={{ height: "var(--hero-slide-height)", marginBottom: "var(--hero-slide-gap)", perspective: "2000px", opacity: 0 }}
     >
       <div
         className="relative h-full w-full overflow-hidden"
@@ -722,7 +746,7 @@ function DetailsPanel({ open, slide, onClose }: { open: boolean; slide: HeroSlid
         onClick={onClose}
         className={`absolute z-40 ${open ? "pointer-events-auto" : "pointer-events-none"}`}
         style={{
-          top: `${TOP_PAD_VH}dvh`, height: `${SLIDE_VH}dvh`,
+          top: "var(--hero-top-pad)", height: "var(--hero-slide-height)",
           left: "var(--hero-pad-x)", right: "var(--hero-pad-x)",
           borderRadius: "32px", overflow: "hidden",
           backgroundColor: open ? "rgba(10,12,9,0.35)" : "rgba(10,12,9,0)",
@@ -735,7 +759,7 @@ function DetailsPanel({ open, slide, onClose }: { open: boolean; slide: HeroSlid
         aria-hidden={!open}
         className="absolute z-50 flex flex-col w-[min(640px,52%)] max-sm:w-[calc(100vw-2*var(--hero-pad-x))]"
         style={{
-          top: `${TOP_PAD_VH}dvh`, height: `${SLIDE_VH}dvh`, right: "var(--hero-pad-x)",
+          top: "var(--hero-top-pad)", height: "var(--hero-slide-height)", right: "var(--hero-pad-x)",
           borderRadius: "32px", overflow: "hidden",
           transform: open ? "translateX(0)" : "translateX(calc(100% + var(--hero-pad-x) + 2dvh))",
           transition: "transform 700ms cubic-bezier(0.22,1,0.36,1)",

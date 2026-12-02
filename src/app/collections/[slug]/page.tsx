@@ -58,7 +58,7 @@ export default function CollectionPage() {
       </section>
 
       <FitSizingGuide />
-      <RelatedCollections currentSlug={slug} />
+      {slug !== "all" && <RelatedCollections currentSlug={slug} />}
       <FAQSection />
     </main>
   );

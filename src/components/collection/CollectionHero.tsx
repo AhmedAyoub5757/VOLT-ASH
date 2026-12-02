@@ -6,7 +6,7 @@ import { CATEGORIES } from "@/lib/data/categories";
 const ALL_HERO = {
   name: "All",
   tagline: "Every category, one edit",
-  image: "/assets/seasonal-drop/voltage-field-1.jpg",
+  image: "/assets/brand/collections.png",
 };
 
 export default function CollectionHero({ slug }: { slug: string }) {

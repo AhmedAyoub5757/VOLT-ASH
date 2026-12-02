@@ -16,19 +16,22 @@ export default function SizeGuideModal({ open, onClose }: { open: boolean; onClo
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.22 }}
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           role="dialog"
           aria-modal="true"
           aria-labelledby="size-guide-title"
         >
           <motion.div
             className="relative w-full max-w-[600px] rounded-[20px] p-8"
-            style={{ background: "var(--color-cream)" }}
+            style={{
+              background: "var(--color-cream)",
+              transformPerspective: 1000,
+            }}
             onClick={(event) => event.stopPropagation()}
-            initial={{ opacity: 0, scale: 0.94, y: 18 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: 8 }}
-            transition={{ type: "spring", stiffness: 340, damping: 27 }}
+            initial={{ opacity: 0, scale: 0.88, y: 28, rotateX: -8 }}
+            animate={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
+            exit={{ opacity: 0, scale: 0.94, y: 16, rotateX: 4 }}
+            transition={{ type: "spring", stiffness: 300, damping: 25 }}
           >
             <button onClick={onClose} className="absolute right-5 top-5" aria-label="Close size guide">
               <X size={18} color="var(--color-ink)" />
