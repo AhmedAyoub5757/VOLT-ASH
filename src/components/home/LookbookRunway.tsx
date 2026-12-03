@@ -9,6 +9,7 @@ import { LOOKS } from "@/lib/data/lookbook";
 const N = LOOKS.length;
 const FIRST = 1;
 const AUTO_ROTATE_MS = 4500;
+const MODEL_ASPECT_RATIO = 1408 / 768;
 
 // Runway perspective scales (Model height maximized to 98% of stage for full dramatic stature)
 const KX = [1.16, 0.72, 0.46, 0.31, 0.20, 0.12, 0.06];
@@ -72,7 +73,7 @@ export default function LookbookRunway() {
       base = H;
       modelRefs.current.forEach((el) => {
         if (!el) return;
-        el.style.width = W * 0.95 + "px"; // width matches source 1408x768 aspect
+        el.style.width = MODEL_ASPECT_RATIO * base + "px";
         el.style.height = base + "px";
         el.style.overflow = "visible";
       });
@@ -95,7 +96,7 @@ export default function LookbookRunway() {
 
         const h = mix(KH) * H;
         const s = h / base;
-        const w = (1408 / 768) * h;
+        const w = MODEL_ASPECT_RATIO * h;
         const x = mix(KX) * W - w * 0.45;
         const y = mix(KF) * H - h;
 
@@ -213,7 +214,7 @@ export default function LookbookRunway() {
   return (
     <section
       id="lookbook"
-      className="scroll-mt-24"
+      className="scroll-mt-24 xl:!h-[min(90dvh,1000px)]"
       style={{
         position: "relative",
         height: "100dvh",
@@ -229,7 +230,7 @@ export default function LookbookRunway() {
           gridTemplateColumns: "1fr 380px",
           height: "100%",
         }}
-        className="max-md:!grid-cols-1 max-md:!grid-rows-[1fr_260px]"
+        className="max-md:!grid-cols-1 max-md:!grid-rows-[1fr_200px]"
       >
         {/* ── STAGE (LHS) ── */}
         <div
@@ -269,7 +270,7 @@ export default function LookbookRunway() {
                   src={`/assets/lookbook/models/${look.modelImage}`}
                   alt=""
                   fill
-                  sizes="(max-width: 768px) 80vw, 40vw"
+                  sizes="(max-width: 768px) 100vw, 40vw"
                   loading="lazy"
                   draggable={false}
                   style={{

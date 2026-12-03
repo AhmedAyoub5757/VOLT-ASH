@@ -11,6 +11,8 @@ import {
   ShoppingBag,
   Lock,
   ChevronDown,
+  Menu,
+  X,
 } from "lucide-react";
 import { useCartStore } from "@/lib/store/cartStore";
 import { CATEGORIES } from "@/lib/data/categories";
@@ -66,6 +68,9 @@ export function NavbarFallback() {
           style={{ height: 42, width: "auto" }}
         />
       </span>
+      <span className="navbar__mobile-toggle">
+        <Menu size={22} strokeWidth={1.7} />
+      </span>
       <div className="navbar__icons">
         <Lock size={18} strokeWidth={1.6} />
         <ShoppingBag size={19} strokeWidth={1.5} />
@@ -99,6 +104,7 @@ function NavbarContent({
 }) {
   const count = useCartStore((s) => s.totalCount());
   const [open, setOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const headerRef = useRef<HTMLElement | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -171,7 +177,7 @@ function NavbarContent({
       if (Math.abs(delta) < SCROLL_DELTA) return;
       lastY.current = y;
 
-      if (openRef.current || hovering.current) {
+      if (openRef.current || mobileOpen || hovering.current) {
         setVisible(true);
         clearIdle();
         return;
@@ -199,16 +205,46 @@ function NavbarContent({
       window.removeEventListener("scroll", handleScroll);
       clearIdle();
     };
-  }, [armIdleHide, setVisible]);
+  }, [armIdleHide, mobileOpen, setVisible]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open && !mobileOpen) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        setMobileOpen(false);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  }, [open, mobileOpen]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onPointerDown = (event: PointerEvent) => {
+      if (
+        event.target instanceof Node &&
+        !headerRef.current?.contains(event.target)
+      ) {
+        setMobileOpen(false);
+      }
+    };
+    const onResize = () => {
+      if (window.innerWidth > 767) setMobileOpen(false);
+    };
+
+    document.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("resize", onResize);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [mobileOpen]);
 
   const handleEnter = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -237,8 +273,9 @@ function NavbarContent({
       onMouseLeave={handleLeave}
       className={[
         "navbar",
-        visible || open ? "navbar--visible" : "navbar--hidden",
+        visible || open || mobileOpen ? "navbar--visible" : "navbar--hidden",
         open ? "navbar--open" : "",
+        mobileOpen ? "navbar--mobile-open" : "",
         scrolled && !open ? "navbar--glass" : "",
         !open ? (onLight ? "navbar--light" : "navbar--over-dark") : "",
       ]
@@ -309,6 +346,66 @@ function NavbarContent({
           )}
         </Link>
       </div>
+
+      <button
+        type="button"
+        className="navbar__mobile-toggle"
+        onClick={() => {
+          setVisible(true);
+          setOpen(false);
+          setMobileOpen((previous) => !previous);
+        }}
+        aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={mobileOpen}
+        aria-controls="mobile-menu"
+      >
+        {mobileOpen ? (
+          <X size={23} strokeWidth={1.7} />
+        ) : (
+          <Menu size={23} strokeWidth={1.7} />
+        )}
+      </button>
+
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.nav
+            id="mobile-menu"
+            className="navbar__mobile-menu"
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Link href="/collections/all" onClick={() => setMobileOpen(false)}>
+              Shop all collections
+            </Link>
+            <Link href="/#lookbook" onClick={() => setMobileOpen(false)}>
+              Lookbook
+            </Link>
+            <div className="navbar__mobile-categories">
+              <span>Shop by category</span>
+              {CATEGORIES.map((category) => (
+                <Link
+                  key={category.slug}
+                  href={`/collections/${category.slug}`}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {category.name}
+                </Link>
+              ))}
+            </div>
+            <div className="navbar__mobile-account">
+              <Link href="/cart" onClick={() => setMobileOpen(false)}>
+                Bag{count > 0 ? ` (${count})` : ""}
+              </Link>
+              <Link href="/checkout" onClick={() => setMobileOpen(false)}>
+                Checkout
+              </Link>
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
         {open && (

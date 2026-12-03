@@ -103,11 +103,11 @@ export default function FeaturedProducts() {
       data-navbar-theme="dark"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative min-h-[100dvh] w-full overflow-hidden select-none flex flex-col justify-between"
+      className="relative min-h-[100dvh] xl:min-h-[min(100dvh,900px)] 2xl:min-h-[min(100dvh,850px)] w-full overflow-hidden select-none flex flex-col justify-between"
       style={{
         background: "#0c130f",
         color: "var(--color-cream)",
-        padding: "clamp(60px, 8dvh, 90px) var(--layout-gutter)",
+        padding: "clamp(48px, 6dvh, 80px) var(--layout-gutter)",
       }}
     >
       {/* ── Parallax Ambient Blurred Backdrop Glows ── */}
@@ -233,7 +233,7 @@ export default function FeaturedProducts() {
                   key={prod.id}
                   type="button"
                   onClick={() => handleSelect(i)}
-                  className="group relative flex h-12 w-12 sm:h-13 sm:w-13 items-center justify-center rounded-full transition-transform duration-300 hover:scale-105 cursor-pointer shrink-0"
+                  className="group relative flex h-10 w-10 sm:h-11 sm:w-11 md:h-12 md:w-12 items-center justify-center rounded-full transition-transform duration-300 hover:scale-105 cursor-pointer shrink-0"
                   aria-label={`Select ${prod.name}`}
                 >
                   {/* Real SVG Circular Progress Ring */}
@@ -267,7 +267,7 @@ export default function FeaturedProducts() {
 
                   {/* Naked Circular Avatar Thumbnail */}
                   <span
-                    className="relative h-10 w-10 sm:h-11 sm:w-11 rounded-full overflow-hidden transition-all duration-300 shrink-0"
+                    className="relative h-8 w-8 sm:h-9 sm:w-9 md:h-10 md:w-10 rounded-full overflow-hidden transition-all duration-300 shrink-0"
                     style={{
                       opacity: isSelected ? 1 : 0.35,
                       filter: isSelected ? "none" : "grayscale(0.75)",
@@ -278,6 +278,7 @@ export default function FeaturedProducts() {
                       alt={prod.name}
                       width={44}
                       height={44}
+                      sizes="(max-width: 639px) 32px, (max-width: 767px) 36px, 40px"
                       className="h-full w-full object-cover"
                     />
                   </span>

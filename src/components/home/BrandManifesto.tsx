@@ -7,7 +7,7 @@ export default function BrandManifesto() {
   return (
     <section
       data-navbar-theme="dark"
-      className="relative w-full overflow-hidden flex items-center justify-center"
+      className="relative w-full overflow-hidden flex items-center justify-center xl:!min-h-[min(80dvh,760px)]"
       style={{ minHeight: "90dvh" }}
     >
       {/* Ambient background film */}

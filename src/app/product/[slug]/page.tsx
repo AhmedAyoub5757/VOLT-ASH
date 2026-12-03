@@ -10,7 +10,7 @@ import { useCartStore } from "@/lib/store/cartStore";
 import ProductGallery from "@/components/product/ProductGallery";
 import SizeGuideModal from "@/components/product/SizeGuideModal";
 import ReviewsSection from "@/components/product/ReviewsSection";
-import ImageTunnel from "@/components/product/ImageTunnel";
+import DeferredImageTunnel from "@/components/product/DeferredImageTunnel";
 import FAQSection from "@/components/home/FAQs";
 
 function EditorialAccordion({
@@ -407,7 +407,7 @@ function ProductContent({ slug }: { slug: string }) {
         </div>
 
         {/* Full-Bleed Canvas */}
-        <ImageTunnel />
+        <DeferredImageTunnel />
       </section>
 
       <ReviewsSection reviews={reviews} />

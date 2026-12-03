@@ -7,7 +7,7 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { Plus, Sparkles, ArrowUpRight } from "lucide-react";
+import { Plus, ArrowUpRight } from "lucide-react";
 
 interface FaqItem {
   id: string;
@@ -249,23 +249,7 @@ export default function FaqSection() {
                       }}
                       className="overflow-hidden"
                     >
-                      <div className="flex items-end gap-3.5 max-w-[92%] sm:max-w-[78%] pt-1 pb-3 pl-1">
-                        {/* Asymmetric Brand Emblem Avatar */}
-                        <motion.div
-                          initial={{ scale: 0.4, rotate: -25, opacity: 0 }}
-                          animate={{ scale: 1, rotate: 0, opacity: 1 }}
-                          exit={{ scale: 0.5, opacity: 0 }}
-                          transition={{
-                            type: "spring",
-                            stiffness: 380,
-                            damping: 20,
-                            delay: 0.08,
-                          }}
-                          className="shrink-0 w-10 h-10 rounded-tl-sm rounded-tr-2xl rounded-bl-2xl rounded-br-sm bg-[var(--color-forest)] text-[var(--color-cream)] flex items-center justify-center shadow-md border border-[var(--color-pink)]/40"
-                        >
-                          <Sparkles className="w-4 h-4 text-[var(--color-pink)]" />
-                        </motion.div>
-
+                      <div className="max-w-[92%] sm:max-w-[78%] pt-1 pb-3 pl-1">
                         {/* Mirrored Asymmetric Answer Bubble */}
                         <motion.div
                           initial={{ x: -24, y: 10, scale: 0.96, opacity: 0 }}

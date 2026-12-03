@@ -47,8 +47,7 @@ export default function CTABanner() {
   return (
     <section
       data-navbar-theme="dark"
-      className="relative w-full overflow-hidden flex items-center justify-center"
-      style={{ minHeight: "78dvh" }}
+      className="relative w-full min-h-[78dvh] overflow-hidden flex items-center justify-center max-md:aspect-video max-md:min-h-[280px]"
       onMouseMove={handleMouseMove}
     >
       <DeferredBackgroundVideo
@@ -69,7 +68,7 @@ export default function CTABanner() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.6 }}
         transition={{ duration: 0.9, ease: [0.65, 0, 0.35, 1] }}
-        className="layout-container relative z-10 flex flex-col items-center gap-6 text-center"
+        className="layout-container relative z-10 flex flex-col items-center gap-6 text-center max-md:gap-3"
       >
         <span
           className="text-[11px] font-medium uppercase tracking-[0.4em]"
@@ -94,7 +93,7 @@ export default function CTABanner() {
           href="/collections/all"
           onMouseEnter={startCycling}
           onMouseLeave={stopCycling}
-          className="motion-cta group relative mt-4 inline-flex items-center gap-4 overflow-hidden rounded-full px-10 py-4 text-[12px] font-medium uppercase tracking-[0.32em] transition-transform duration-300 hover:scale-[1.04]"
+          className="motion-cta group relative mt-4 max-md:mt-1 inline-flex items-center gap-4 overflow-hidden rounded-full px-10 py-4 max-md:px-7 max-md:py-3 text-[12px] font-medium uppercase tracking-[0.32em] transition-transform duration-300 hover:scale-[1.04]"
           style={{ fontFamily: "var(--font-ui)", background: "var(--color-red)", color: "var(--color-cream)" }}
         >
           <span>Shop All Collections</span>

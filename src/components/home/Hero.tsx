@@ -9,9 +9,7 @@ import { HERO_SLIDES, type HeroSlide } from "@/lib/data/heroSlides";
 /* ─── Layout (vh values; rendered as dvh) ─────────────────────── */
 const SLIDE_VH = 80;
 const GAP_VH = 5;
-const PITCH_VH = SLIDE_VH + GAP_VH;
 const MASK_VH = 10;
-const TOP_PAD_VH = (100 - SLIDE_VH) / 2;
 
 /* ─── Input thresholds ────────────────────────────────────────── */
 const WHEEL_PER_EVENT_CAP = 200;
@@ -30,7 +28,7 @@ const ENTRY_OFFSET_PX = 64;
 const IMG_HEIGHT_RATIO = 1.2;
 
 /* ─── Loop ─────────────────────────────────────────────────────── */
-const LOOP_COPIES = 7;
+const LOOP_COPIES = 3;
 const N_SLIDES = HERO_SLIDES.length; // 6
 const TOTAL_RENDERED = N_SLIDES * LOOP_COPIES;
 const INITIAL_IDX = Math.floor(LOOP_COPIES / 2) * N_SLIDES;
@@ -38,7 +36,7 @@ const INITIAL_IDX = Math.floor(LOOP_COPIES / 2) * N_SLIDES;
 /* ─── Auto-scroll ──────────────────────────────────────────────── */
 const AUTO_ADVANCE_MS = 5000;
 const AUTO_START_IDX = INITIAL_IDX;
-const AUTO_END_IDX = INITIAL_IDX + 2 * N_SLIDES;
+const AUTO_END_IDX = INITIAL_IDX + N_SLIDES;
 const AUTO_SCROLL_MS = 3000;
 const AUTO_FADE_MS = 1000;
 
@@ -236,7 +234,7 @@ export default function Hero() {
         restartAutoPlay();
 
         const landing = slideRefs.current[idxRef.current];
-        if (landing) {
+        if (landing && !layout.isMobile) {
           const reveals = landing.querySelectorAll<HTMLElement>("[data-reveal]");
           if (reveals.length) {
             gsap.fromTo(
@@ -248,8 +246,9 @@ export default function Hero() {
         }
       },
     });
-    mainTween.to(slideEls.filter(Boolean), { autoAlpha: 1, duration: AUTO_FADE_MS / 1000, ease: "power2.out" }, 0);
-    mainTween.to(tweenObj, { p: 1, duration: AUTO_SCROLL_MS / 1000, ease: "power3.out" }, 0);
+    mainTween.to(slideEls.filter(Boolean), { autoAlpha: 1, duration: layout.isMobile ? 0 : AUTO_FADE_MS / 1000, ease: "power2.out" }, 0);
+    mainTween.to(tweenObj, { p: 1, duration: layout.isMobile ? 0 : AUTO_SCROLL_MS / 1000, ease: "power3.out" }, 0);
+    if (layout.isMobile) mainTween.progress(1);
 
     /* ── rAF loop ────────────────────────────────────────────── */
     let raf = 0;
@@ -518,18 +517,18 @@ export default function Hero() {
           touchAction: "pan-y",
           paddingLeft: "var(--hero-pad-x)",
           paddingRight: "var(--hero-pad-x)",
-          transform: `translate3d(0, ${TOP_PAD_VH - AUTO_START_IDX * PITCH_VH}dvh, 0)`,
+          transform: "translate3d(0, calc(var(--hero-top-pad) - var(--hero-slide-height) - var(--hero-slide-gap) - var(--hero-slide-height) - var(--hero-slide-gap) - var(--hero-slide-height) - var(--hero-slide-gap) - var(--hero-slide-height) - var(--hero-slide-gap) - var(--hero-slide-height) - var(--hero-slide-gap) - var(--hero-slide-height) - var(--hero-slide-gap)), 0)",
           filter: autoScrolling ? "url(#hero-motion-blur)" : undefined,
         }}
       >
         {Array.from({ length: TOTAL_RENDERED }).map((_, i) => {
           const slide = HERO_SLIDES[modN(i)];
-          const isFirst = i === AUTO_END_IDX;
+          const isInitial = i === AUTO_START_IDX;
           return (
             <SlideFrame
               key={i}
               slide={slide}
-              isFirst={isFirst}
+              isInitial={isInitial}
               isOpen={openSlideKey === slide.id}
               assignRef={(el) => { slideRefs.current[i] = el; }}
             />
@@ -590,16 +589,16 @@ export default function Hero() {
 
 /* ───────────────────────── SlideFrame ───────────────────────── */
 function SlideFrame({
-  slide, isFirst, isOpen, assignRef,
+  slide, isInitial, isOpen, assignRef,
 }: {
-  slide: HeroSlide; isFirst: boolean; isOpen: boolean;
+  slide: HeroSlide; isInitial: boolean; isOpen: boolean;
   assignRef: (el: HTMLDivElement | null) => void;
 }) {
   return (
     <div
       ref={assignRef}
       className="relative w-full"
-      style={{ height: "var(--hero-slide-height)", marginBottom: "var(--hero-slide-gap)", perspective: "2000px", opacity: 0 }}
+      style={{ height: "var(--hero-slide-height)", marginBottom: "var(--hero-slide-gap)", perspective: "2000px", opacity: isInitial ? 1 : 0 }}
     >
       <div
         className="relative h-full w-full overflow-hidden"
@@ -626,8 +625,8 @@ function SlideFrame({
             alt=""
             fill
             sizes="(max-width: 768px) 100vw, 52vw"
-            loading={isFirst ? "eager" : "lazy"}
-            fetchPriority={isFirst ? "high" : "auto"}
+            loading={isInitial ? "eager" : "lazy"}
+            fetchPriority={isInitial ? "high" : "auto"}
             draggable={false}
             className="object-cover"
             style={{ objectPosition: "top center" }}
@@ -636,7 +635,7 @@ function SlideFrame({
           <div className="absolute inset-0" style={{ background: "radial-gradient(80% 70% at 50% 50%, transparent 45%, rgba(10,12,9,0.4) 100%)" }} />
         </div>
 
-        <div data-slide-content className="absolute inset-0 will-change-[opacity,filter,transform]" style={{ opacity: 0, filter: "blur(16px)" }}>
+        <div data-slide-content className="absolute inset-0 will-change-[opacity,filter,transform]" style={{ opacity: isInitial ? 1 : 0, filter: isInitial ? "none" : "blur(16px)" }}>
           <SlideContent slide={slide} />
         </div>
       </div>
