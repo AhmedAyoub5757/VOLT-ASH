@@ -20,11 +20,11 @@ A cinematic, interactive, frontend-only fashion e-commerce experience — built 
 
 ## Overview
 
-**VOLT & ASH** is a fully frontend fashion e-commerce site built as a design-and-engineering showcase — no backend, no real payment processing, every cart/checkout flow is simulated UI/state. The brief: avoid generic, template-feeling "AI-slop" web design in favor of editorial layouts, bold typography, and premium, cinematic motion.
+**VOLT & ASH** is a fully frontend fashion e-commerce site built as a design-and-engineering showcase — no backend, no real payment processing, every cart/checkout flow is simulated UI/state.
 
 The brand itself is fictional, built around a duality: **Volt** — energy, the push, the red accent — and **Ash** — grounded, material, the deep green and cream base. That tension drives the visual language across every section.
 
-> 🔗 **Live demo:** _add your Vercel URL here once deployed_
+> 🔗 **Live demo:** (https://volt-ash-42.vercel.app/)
 
 ---
 
@@ -150,7 +150,7 @@ npm run dev
 
 ### Assets
 
-Every image/video asset in `public/assets/` was AI-generated from prompts documented throughout the project's build log — product photography, lookbook model cutouts, category heroes, CTA and manifesto backgrounds. None are third-party stock or hotlinked.
+Every image/video asset in `public/assets/` was AI-generated — product photography, lookbook model cutouts, category heroes, CTA and manifesto backgrounds. None are third-party stock or hotlinked.
 
 ---
 
@@ -162,23 +162,6 @@ Every image/video asset in `public/assets/` was AI-generated from prompts docume
 - Cart with promo codes, free-shipping progress, order notes, cross-sell
 - 4-step checkout with simulated payment + confirmation flow
 - Custom 404, branded preloader, persistent cart state
-
-## 🚧 In Progress — Polish Pass
-
-- [ ] Navbar: transparent-by-default, hide/reveal-on-scroll, bento-style dropdown
-- [ ] Fix `/collections/all` hero image + aggregate-all-products logic
-- [ ] Checkout: hero section, fix broken sidebar image, wire in FAQ
-- [ ] Legal pages (Privacy, Shipping & Returns, Terms) + Contact page
-- [ ] Site-wide custom cursor + custom scrollbar (drag-ring cursor stays Hero-only)
-- [ ] Animation principles audit (squash & stretch, anticipation, follow-through, arcs, etc.)
-- [ ] Fix FAQ CTA and Footer contrast/hover-state bugs
-- [ ] Scroll-trigger consistency audit across every section
-- [ ] Full responsive/grid-spacing audit
-- [ ] `next/image` migration for performance (LCP)
-- [ ] Accessibility pass (keyboard nav, focus states, contrast, reduced-motion)
-- [ ] SEO metadata, sitemap, structured data per page
-- [ ] Lighthouse performance pass + bundle optimization
-- [ ] Vercel deployment
 
 ---
 
